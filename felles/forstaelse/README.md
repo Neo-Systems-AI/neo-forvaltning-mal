@@ -6,7 +6,7 @@ som mangler, synes som en tom seksjon og ikke som et hull.
 | Hvor | Fila | Hva den svarer på |
 |---|---|---|
 | Løsningen | `hjemmel.md` | Lovene og forskriftene som styrer saken, med ordrett tekst |
-| Løsningen | `saker-og-varianter.md` | Hva én sak er, hvor den begynner og slutter, og hva som deler sakene i varianter |
+| Løsningen | `saker-og-varianter.md` | Hva én sak er, hvor den begynner og slutter, hva som deler sakene i varianter, og hvor mange det er |
 | Løsningen | `forlop.md` | Fasene fra henvendelse til arkiv, med frister og kontrollpunkter |
 | Løsningen | `data-og-regler.md` | Egenskapene saken har, og betingelsene på dem |
 | Løsningen | `dokumenter.md` | Det som kommer inn og det som går ut, med maler og skjerming |

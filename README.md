@@ -33,12 +33,12 @@ som skriver det. Les den før du skriver i mappa.
 ```text
 kunde.yaml                    hvem som eier løsningene (type), godkjenneren, forvalteren og versjonene
 felles/                       det som gjelder alle løsningene, med de samme leddene som en løsning
-  kilder/                     det vi vet, ordrett med opphav (steg 01)
+  kilder/                     det løsningene bygger på, ordrett med opphav (steg 01)
   forstaelse/                 roller, språket, partene og kanalene, systemene, porteføljen (steg 01)
   krav/                       kravene flere løsninger deler (steg 03)
   design/                     valgene for flere løsninger eller hele org-en (steg 04)
 losninger/                    én mappe per løsning: losning.yaml, kilder/, forstaelse/, krav/, design/, test/
-integrasjoner/                systemene Neo kobles til: hos-kunden.md, og det systemet trenger fra oss
+integrasjoner/                systemene Neo kobles til: hos-kunden.md, og det systemet trenger fra Neo
 test/                         testene som går gjennom flere løsninger
   personaer/                  testbrukerne, felles for alle løsningene
 oppsett/                      konfigen i Neos format, én fil per objekt (steg 05)
