@@ -7,7 +7,7 @@ pluginen til systemet. Her står hvor langt denne kunden er kommet.
 | Hva | Hvor |
 |---|---|
 | Det kunden selv gjør, med status og hvem | `integrasjoner/<system>/hos-kunden.md` |
-| Det systemet trenger fra oss, for eksempel Altinn-appen | `integrasjoner/<system>/<navn>/` |
+| Det systemet trenger fra Neo, for eksempel Altinn-appen | `integrasjoner/<system>/<navn>/` |
 | Oppsettet av systemet (nøklene ligger i hvelvet, med faste navn) | `<system>` i `.claude/neo.config.json` |
 
 Noe annet i mappa til et system er rødt. Lista kunden jobber fra, på tvers av systemene, skrives ut av sjekken

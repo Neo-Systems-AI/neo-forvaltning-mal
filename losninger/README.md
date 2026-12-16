@@ -6,7 +6,7 @@ små bokstaver, tall og bindestrek (`losninger/parkering/`), og har bare dette:
 | Hva | Hvor | Formen |
 |---|---|---|
 | Hva løsningen er | `losning.yaml` | Under |
-| Det vi vet, ordrett med opphav | `kilder/` | [kildene](../felles/kilder/README.md) |
+| Det løsningen bygger på, ordrett med opphav | `kilder/` | [kildene](../felles/kilder/README.md) |
 | Hjemmelen, sakene og variantene, forløpet, data og regler, dokumentene | `forstaelse/` | [forståelsen](../felles/forstaelse/README.md) |
 | Det som må holde, og hva hvert krav ble | `krav/` | [kravene](../felles/krav/README.md) |
 | Valgene, med avvikene fra mønstrene | `design/` | [designet](../felles/design/README.md) |

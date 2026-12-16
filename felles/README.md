@@ -6,7 +6,7 @@ kunden; i et repo for standardløsninger er det målgruppen og feltet løsningen
 
 | Mappe | Hva | Hvem skriver |
 |---|---|---|
-| [`kilder/`](kilder/README.md) | Det vi vet om det felles, ordrett med opphav, og formen på kildene overalt | Steg 01 |
+| [`kilder/`](kilder/README.md) | Kildene til det felles, ordrett med opphav, og formen på kildene overalt | Steg 01 |
 | [`forstaelse/`](forstaelse/README.md) | Roller og tilgang, språket, partene og kanalene, systemene, porteføljen | Steg 01 |
 | [`krav/`](krav/README.md) | Kravene flere løsninger deler, og formen på et krav | Steg 03 |
 | [`design/`](design/README.md) | Valgene for flere løsninger eller hele org-en (KI, team og roller, tilgang, skrivereglene) | Steg 04 |
