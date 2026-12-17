@@ -10,5 +10,6 @@ kunden; i et repo for standardløsninger er det målgruppen og feltet løsningen
 | [`forstaelse/`](forstaelse/README.md) | Roller og tilgang, språket, partene og kanalene, systemene, porteføljen | Steg 01 |
 | [`krav/`](krav/README.md) | Kravene flere løsninger deler, og formen på et krav | Steg 03 |
 | [`design/`](design/README.md) | Valgene for flere løsninger eller hele org-en (KI, team og roller, tilgang, skrivereglene) | Steg 04 |
+| [`data/`](data/README.md) | Kildene til testdataene og kundens verden, og formen på testdataene overalt | data-02, data-04 |
 
-Løypa (01–09) står i README-en til pluginen `solution`.
+Løypa (01–09, og datasporet `data-01` til `data-05`) står i README-en til pluginen `solution`.
