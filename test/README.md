@@ -25,6 +25,8 @@ forventet:
   i en `krav/`.
 - **`persona`** er navnet på fila i `test/personaer/`, uten `.yaml`. En persona som ikke finnes, er gul.
 - **`inn`** har formen til kanalen saken kommer fra.
+- **`data`** er navnet på datacasen i `losninger/<losning>/data/caser/`, uten `.yaml`, når løsningen har testdata
+  ([testdataene](../felles/data/README.md)). Testcasen kopierer ikke personene eller fasiten.
 - **En test i `test/`** har i tillegg `losninger:`, med minst to løsninger den går gjennom.
 - **En runde som er kjørt, endres ikke.** Neste runde er en ny fil, med datoen i navnet.
 - **Testplanen har et punkt per krav:** en overskrift med en yaml-blokk rett under som sier kravene punktet prøver.
@@ -45,4 +47,4 @@ Saksbehandleren ser at fristen er passert, og avslaget foreslås.
 
 Sjekken stopper en testcase uten `beskrivelse` eller `forventet.krav`, et krav som ikke finnes, en runde som ikke heter
 etter datoen, noe annet i `test/` i en løsning enn `testcaser/`, `testplan.md` og `runder/`, og et krav i løsningen
-uten et punkt i testplanen når testplanen finnes.
+uten et punkt i testplanen når testplanen finnes, og en `data` som ikke peker til en datacase i løsningen.

@@ -10,6 +10,7 @@ små bokstaver, tall og bindestrek (`losninger/parkering/`), og har bare dette:
 | Hjemmelen, sakene og variantene, forløpet, data og regler, dokumentene | `forstaelse/` | [forståelsen](../felles/forstaelse/README.md) |
 | Det som må holde, og hva hvert krav ble | `krav/` | [kravene](../felles/krav/README.md) |
 | Valgene, med avvikene fra mønstrene | `design/` | [designet](../felles/design/README.md) |
+| Datakartet, datacasene og dokumentene | `data/` | [testdataene](../felles/data/README.md) |
 | Testcasene, testplanen og rundene | `test/` | [testene](../test/README.md) |
 
 En ny løsning lages i steg 02 i løypa, med mappa og `losning.yaml`; leddene fylles etter hvert som løypa går.
@@ -24,6 +25,7 @@ losninger/<losning>/
   forstaelse/    hjemmel.md, saker-og-varianter.md, forlop.md, data-og-regler.md, dokumenter.md
   krav/          én fil per dimensjon, med samme navn som i forståelsen
   design/
+  data/          datakart.md, caser/, dokumenter/
   test/          testcaser/, testplan.md, runder/
 ```
 
