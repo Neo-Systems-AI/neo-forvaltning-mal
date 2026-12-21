@@ -39,9 +39,15 @@ kilder:
 
 ## `datakart.md`
 
-Én seksjon per scenario, med en tabell: laget (personene, kundens verden, saken, dokumentene, systemene vi ikke når),
-verdien, slaget, kilden (id-en i `kilder.yaml`) og dekningen: `ekte`, `testmiljø`, `syntetisk`, `mock` eller `hull`.
-Et hull står med det det stopper og hva som kan lukke det.
+Først verden: tidspunktet testene spilles i (et skoleår, et regelverk i kraft), det som har endret seg hos kunden
+siden scenarioene ble skrevet, og hvordan et scenario er oversatt til verden nå. Så én tabell for det som gjelder alle
+scenarioene.
+
+Deretter én seksjon per scenario: delen av forløpet det prøver (søknaden, innhentingen, vedtaket, klagen) og utfallet
+kunden venter, og en tabell med laget (personene, kundens verden, saken, dokumentene, systemene vi ikke når), verdien,
+slaget, kilden (id-en i `kilder.yaml`) og dekningen: `ekte`, `testmiljø`, `syntetisk`, `mock` eller `hull`.
+
+Til sist hullene, hvert med det det stopper og hva som kan lukke det.
 
 ## `caser/<case>.yaml`
 
