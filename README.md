@@ -9,7 +9,8 @@ før noe skrives til Neo. `type` i `kunde.yaml` sier hva slags repo det er:
 
 ## Kom i gang
 
-1. **Installer pluginene i din egen Claude Code**, fra markedsplassen på github.com:
+1. **Installer [Claude Code](https://docs.claude.com/en/docs/claude-code/setup)**, start det med `claude`, og
+   **installer pluginene** fra markedsplassen på github.com:
 
    ```
    /plugin marketplace add Neo-Systems-AI/neo-forvaltning
@@ -27,8 +28,8 @@ før noe skrives til Neo. `type` i `kunde.yaml` sier hva slags repo det er:
 GitHub Enterprise. Har ikke kunden en organisasjon ennå, ligger repoet hos forvalteren med tilgang for kunden, og
 flyttes når organisasjonen finnes.
 
-**Nøklene** ligger bare i hvelvet, med faste navn pluginene bestemmer. Du legger dem inn med én kommando
-(`/forvaltning:nokler`), og skriptene henter dem for kjøringen med din egen `az login`. Ingen kopi lagres lokalt.
+**Nøklene** ligger bare i hvelvet, med faste navn pluginene bestemmer. Hvordan du legger dem inn, står i
+`/forvaltning:nokler`. Skriptene henter dem for kjøringen med din egen `az login`, og ingen kopi lagres lokalt.
 
 Løypa fra en idé til en løsning i bruk står i README-en til `solution`, og veien inn og ut av Neo i README-en til
 `forvaltning`.

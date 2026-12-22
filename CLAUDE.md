@@ -30,15 +30,14 @@ Hver mappe har en README med formen, og hvilket steg i løypa som skriver der. L
   viser til den. `main` er det som er godkjent: greina merges med en godkjent PR når runden er ren, og `main`
   gjennomføres etter merge. Kundens org-admin promoterer til produksjonen i Neo, og bare fra det som er godkjent.
 - **Agenten gjør stegene i sandkassen selv,** med maskinklienten eller brukerens innlogging i UI: slår en flyt av og på,
-  publiserer en veiviser, lager det Neo ikke skriver som fil ennå, og tar snapshot etterpå. Et menneske gjør bare det som
-  krever en ekte identitet (ID-porten, BankID, Entra), en hemmelighet, eller brukerens ja (tilgang for personer, sletting,
-  og alt i produksjonen).
+  publiserer en veiviser, lager det Neo ikke skriver som fil ennå, og tar snapshot etterpå. Hva et menneske gjør, står
+  i README-en til pluginen `solution`, under «Løkka».
 - **Det som endres i Neo, er like gyldig.** Oppsettet kan endres både i Neo og i filene; ta snapshot før hver plan, og
   ta det som er endret i Neo, inn i `oppsett/` i samme PR. Planen sender alle filene og ville ellers satt det tilbake.
 - **Generert er generert:** `snapshots/` og `reports/` skrives av `forvaltning`, ikke for hånd.
 - **Ingen hemmeligheter i repoet.** Snapshot, plan og gjennomføring går med en maskinklient i sandkassen. Nøklene
   ligger bare i kundens hvelv, med faste navn, og skriptene henter dem for kjøringen. Hent eller legg aldri inn en
-  verdi selv; et menneske gjør det med `/forvaltning:nokler`.
+  verdi selv; hvordan et menneske gjør det, står i `/forvaltning:nokler`.
 - **Kundespesifikt er kundens:** klienter, sertifikater, kontoer og delegeringer lages i kundens navn.
 - **Feilsøk med systemenes egne svar:** når noe stopper mellom Neo og et eksternt system, sammenlign det Neo gjorde
   (`/monitoring:troubleshoot-run`) med det systemet selv sier (`/<system>:api`). Bare lesing.
