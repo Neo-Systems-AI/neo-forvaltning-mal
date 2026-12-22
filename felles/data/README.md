@@ -1,7 +1,7 @@
 # Testdataene
 
 Dataene testene trenger, ved siden av konfigen: hvem sakene handler om, kundens verden, sakene slik de kommer inn, og
-fasiten. Datasporet i løypa (`data-01` til `data-05` i `solution`) skriver dem, og sporene møtes i testene (steg 07).
+fasiten. Datasporet i løypa (`data-01` til `data-05` i `solution`) skriver dem, og sporene møtes i testene (steg 05).
 Kundens verden og kildene står her i `felles/data/`, og datakartet, datacasene og dokumentene står i
 `losninger/<losning>/data/`.
 

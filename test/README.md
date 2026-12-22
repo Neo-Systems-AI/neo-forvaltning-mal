@@ -1,6 +1,6 @@
 # Testene
 
-Testene prøver oppsettet i Neo, skrevet i steg 07 og kjørt i steg 08, slik en saksbehandler møter det, med syntetiske saker. Ingen ekte personer.
+Testene prøver oppsettet i Neo, skrevet i steg 05 og kjørt i steg 09, slik en saksbehandler møter det, med syntetiske saker. Ingen ekte personer.
 
 | Hva | Hvor |
 |---|---|
