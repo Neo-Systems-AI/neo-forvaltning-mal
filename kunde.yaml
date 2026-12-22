@@ -1,5 +1,5 @@
 # Kundefila: hva repoet er, hvem det er for, og hvem som godkjenner. Det tekniske (miljøene, maskinklienten og
-# systemene) står i .claude/neo.config.json. /forvaltning:oppstart fyller ut begge.
+# systemene) står i .claude/neo.config.json. /forvaltning:start fyller ut begge.
 
 # Hvem som eier løsningene. kunde: kunden (én kommune eller virksomhet). standard: Neo eller en partner, og kundene
 # tar dem i bruk. Strukturen er den samme.
@@ -23,5 +23,5 @@ forvalter:
 
 # Versjonene repoet er laget for.
 verktoy:
-  mal: "0.9.4"
-  forvaltning: "0.8.1"
+  mal: "0.10.0"
+  forvaltning: "0.9.0"

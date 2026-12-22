@@ -19,12 +19,12 @@ jobs:
         with:
           node-version: 22
       # Sjekken er én fil uten avhengigheter fra pluginen forvaltning. Den hentes i en låst versjon og kontrolleres mot
-      # sha256, fordi repoet ligger på GitHub Enterprise og neo-forvaltning på github.com. En ny versjon tas inn med en
+      # sha256, fordi repoet kan ligge på en annen GitHub-vert enn neo-forvaltning. En ny versjon tas inn med en
       # PR som bytter begge verdiene her og i .claude/method.json.
       - name: Hent sjekken
         env:
-          REF: "sjekk-v4.4.1"
-          SHA256: "d9da49dbeea4ed066222286fb6bce0604485de8cdc4d2562494bdac54c146eb2"
+          REF: "sjekk-v4.5.0"
+          SHA256: "a3af48827e81d30cf7d3ae19da834cdd8090ea8f7f107d88a28ed4a77609a264"
         run: |
           curl -fsSL "https://raw.githubusercontent.com/Neo-Systems-AI/neo-forvaltning/$REF/plugins/forvaltning/scripts/sjekk.mjs" -o "$RUNNER_TEMP/sjekk.mjs"
           echo "$SHA256  $RUNNER_TEMP/sjekk.mjs" | sha256sum -c -

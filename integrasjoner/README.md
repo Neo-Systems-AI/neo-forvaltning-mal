@@ -43,9 +43,8 @@ Nøklene ligger bare i hvelvet til den som eier dem (kundens for kundens systeme
 `maskinporten--<klient>-nokkel`, `neo--sandkasse-klient`. README-en til hver plugin sier hvilke den bruker.
 
 - **Ingen referanser i repoet.** Ingen `hemmeligheter`, `$env` eller `kilde` i config-fila.
-- **Én kommando legger dem inn:** `/forvaltning:nokler` viser hva pluginene som er på, trenger, og om det står i
-  hvelvet, og et menneske legger inn det som mangler med `fyll`. Når en plugin eller en klient kommer til, kjøres den
-  igjen.
+- **Én kommando legger dem inn,** og hvordan står i `/forvaltning:nokler`: den viser hva pluginene som er på,
+  trenger, og om det står i hvelvet. Når en plugin eller en klient kommer til, kjøres den igjen.
 - **Skriptene henter nøkkelen fra hvelvet for kjøringen,** med personens egen innlogging, og ingen kopi lagres lokalt.
   I en jobb i GitHub har jobbens hemmeligheter de samme navnene, med store bokstaver og `_`.
 - **Klienter, sertifikater, kontoer og delegeringer** hører til kunden, og lages i kundens navn.

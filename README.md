@@ -9,21 +9,30 @@ før noe skrives til Neo. `type` i `kunde.yaml` sier hva slags repo det er:
 
 ## Kom i gang
 
-Start Claude Code og kjør `/forvaltning:oppstart`. Den lager repoet fra malen, fyller ut `kunde.yaml`,
-`.claude/neo.config.json` (hvelvet, sandkassen, produksjonen og maskinklienten), og skrur på pluginene.
+1. **Installer [Claude Code](https://docs.claude.com/en/docs/claude-code/setup)**, start det med `claude`, og
+   **installer pluginene** fra markedsplassen på github.com:
 
-- **Før oppstarten:** org-admin i Neo har laget en maskinklient i sandkassen (*API-klienter → Ny API-klient*, slaget
-  «Maskin») med scopene for konfig, og kunden har et Key Vault-hvelv. Snapshot, plan og gjennomføring går med
-  maskinklienten, ikke gjennom MCP.
-- **Nøklene** ligger bare i hvelvet, med faste navn pluginene bestemmer. Etter oppstarten legger du dem inn med én
-  kommando (`/forvaltning:nokler`), og skriptene henter dem for kjøringen med din egen `az login`. Ingen kopi lagres
-  lokalt.
+   ```
+   /plugin marketplace add Neo-Systems-AI/neo-forvaltning
+   /plugin install forvaltning@neo-forvaltning
+   ```
 
-Pluginene `forvaltning` og `solution` kommer fra markedsplassen
-[`neo-forvaltning`](https://github.com/Neo-Systems-AI/neo-forvaltning). I en klone av malen spør Claude Code om dem
-(`.claude/settings.json`); ellers: `/plugin marketplace add Neo-Systems-AI/neo-forvaltning` og
-`/plugin install forvaltning@neo-forvaltning`. Løypa fra en idé til en løsning i bruk står i README-en til `solution`,
-og veien inn og ut av Neo i README-en til `forvaltning`.
+2. **Kjør `/forvaltning:start`.** Resten går derfra. Start fortsetter der du slapp, og viser trappa: verktøyene,
+   innloggingene, repoet og pluginene, maskinklienten og nøklene, MCP-koblingen, kildene og systemene. Den lager
+   repoet fra malen, eller kobler deg til repoet som finnes, intervjuer deg om deg selv, kommunen, målet og rammene,
+   og skriver `kunde.yaml`, `.claude/neo.config.json` og kildene. Det du må gjøre selv (innlogginger, nøklene og
+   maskinklienten i Neo), gir den deg ferdig forberedt, med kommandoen, lenken, verdiene og sjekken. Den ender med et
+   snapshot av sandkassen forklart på vanlig norsk, og valget av hva som skal researches først.
+
+**Repoet ligger hos den som eier oppsettet:** i kundens egen GitHub-organisasjon, på github.com eller på kundens
+GitHub Enterprise. Har ikke kunden en organisasjon ennå, ligger repoet hos forvalteren med tilgang for kunden, og
+flyttes når organisasjonen finnes.
+
+**Nøklene** ligger bare i hvelvet, med faste navn pluginene bestemmer. Hvordan du legger dem inn, står i
+`/forvaltning:nokler`. Skriptene henter dem for kjøringen med din egen `az login`, og ingen kopi lagres lokalt.
+
+Løypa fra en idé til en løsning i bruk står i README-en til `solution`, og veien inn og ut av Neo i README-en til
+`forvaltning`.
 
 ## Hvor hva står
 
@@ -33,8 +42,9 @@ som skriver det. Les den før du skriver i mappa.
 ```text
 kunde.yaml                    hvem som eier løsningene (type), godkjenneren, forvalteren og versjonene
 felles/                       det som gjelder alle løsningene, med de samme leddene som en løsning
-  kilder/                     det løsningene bygger på, ordrett med opphav (steg 01)
-  forstaelse/                 roller, språket, partene og kanalene, systemene, porteføljen (steg 01)
+  kilder/                     det løsningene bygger på, ordrett med opphav eller koblet til (start og steg 01)
+  forstaelse/                 roller, språket, partene og kanalene, systemene, porteføljen (start og steg 01)
+  landskapet/                 målene, kandidatene per område og rekkefølgen (start og landskapet)
   krav/                       kravene flere løsninger deler (steg 03)
   design/                     valgene for flere løsninger eller hele org-en (steg 04)
 losninger/                    én mappe per løsning: losning.yaml, kilder/, forstaelse/, krav/, design/, test/
@@ -47,7 +57,8 @@ reports/                      planene fra Neo, skrevet av forvaltning
 .claude/neo.config.json       hvelvet, miljøene i Neo, maskinklienten, og én del per system. Ingen hemmeligheter
 ```
 
-Løypa fra en idé til en løsning i bruk (01–09) står i README-en til pluginen `solution`. Et kunderepo og et repo for
+Løypa fra en idé til en løsning i bruk (start, veivalget, landskapet og 01–10) står i README-en til pluginen
+`solution`. Et kunderepo og et repo for
 standardløsninger har samme struktur; forskjellen er hvem som eier løsningene. Konfigen i `oppsett/` er Neos eget
 format: Neo skriver filene ved et snapshot, og vurderer dem i planen. Nøklene ligger i hvelvet; repoet sier bare
 hvilket.
