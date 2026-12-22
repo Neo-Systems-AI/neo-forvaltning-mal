@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
       # Sjekken er én fil uten avhengigheter fra pluginen forvaltning. Den hentes i en låst versjon og kontrolleres mot
-      # sha256, fordi repoet ligger på GitHub Enterprise og neo-forvaltning på github.com. En ny versjon tas inn med en
+      # sha256, fordi repoet kan ligge på en annen GitHub-vert enn neo-forvaltning. En ny versjon tas inn med en
       # PR som bytter begge verdiene her og i .claude/method.json.
       - name: Hent sjekken
         env:

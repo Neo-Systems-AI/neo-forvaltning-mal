@@ -9,21 +9,27 @@ før noe skrives til Neo. `type` i `kunde.yaml` sier hva slags repo det er:
 
 ## Kom i gang
 
-Start Claude Code og kjør `/forvaltning:oppstart`. Den lager repoet fra malen, fyller ut `kunde.yaml`,
-`.claude/neo.config.json` (hvelvet, sandkassen, produksjonen og maskinklienten), og skrur på pluginene.
+1. **Installer pluginene i din egen Claude Code**, fra markedsplassen på github.com:
 
-- **Før oppstarten:** org-admin i Neo har laget en maskinklient i sandkassen (*API-klienter → Ny API-klient*, slaget
-  «Maskin») med scopene for konfig, og kunden har et Key Vault-hvelv. Snapshot, plan og gjennomføring går med
-  maskinklienten, ikke gjennom MCP.
-- **Nøklene** ligger bare i hvelvet, med faste navn pluginene bestemmer. Etter oppstarten legger du dem inn med én
-  kommando (`/forvaltning:nokler`), og skriptene henter dem for kjøringen med din egen `az login`. Ingen kopi lagres
-  lokalt.
+   ```
+   /plugin marketplace add Neo-Systems-AI/neo-forvaltning
+   /plugin install forvaltning@neo-forvaltning
+   ```
 
-Pluginene `forvaltning` og `solution` kommer fra markedsplassen
-[`neo-forvaltning`](https://github.com/Neo-Systems-AI/neo-forvaltning). I en klone av malen spør Claude Code om dem
-(`.claude/settings.json`); ellers: `/plugin marketplace add Neo-Systems-AI/neo-forvaltning` og
-`/plugin install forvaltning@neo-forvaltning`. Løypa fra en idé til en løsning i bruk står i README-en til `solution`,
-og veien inn og ut av Neo i README-en til `forvaltning`.
+2. **Kjør `/forvaltning:oppstart`.** Den lager repoet fra malen, eller kobler deg til repoet som finnes, fyller ut
+   `kunde.yaml` og `.claude/neo.config.json` (hvelvet, sandkassen, produksjonen og maskinklienten), og skrur på
+   pluginene i repoet. Det du må gjøre selv (innlogginger, nøklene og maskinklienten i Neo), gir den deg ferdig
+   forberedt, med kommandoen eller lenken.
+
+**Repoet ligger hos den som eier oppsettet:** i kundens egen GitHub-organisasjon, på github.com eller på kundens
+GitHub Enterprise. Har ikke kunden en organisasjon ennå, ligger repoet hos forvalteren med tilgang for kunden, og
+flyttes når organisasjonen finnes.
+
+**Nøklene** ligger bare i hvelvet, med faste navn pluginene bestemmer. Du legger dem inn med én kommando
+(`/forvaltning:nokler`), og skriptene henter dem for kjøringen med din egen `az login`. Ingen kopi lagres lokalt.
+
+Løypa fra en idé til en løsning i bruk står i README-en til `solution`, og veien inn og ut av Neo i README-en til
+`forvaltning`.
 
 ## Hvor hva står
 
