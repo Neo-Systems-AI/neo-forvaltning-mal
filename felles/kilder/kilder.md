@@ -1,2 +1,2 @@
-| Id | Hva | Utgiver | Dato på dokumentet | Dato lest | Lenke | Lagret |
-|---|---|---|---|---|---|---|
+| Id | Hva | Eier | Leses med | Dato på dokumentet | Dato lest | Lenke | Lagret |
+|---|---|---|---|---|---|---|---|
