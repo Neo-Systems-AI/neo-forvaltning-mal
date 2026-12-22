@@ -28,7 +28,7 @@ forventet:
 - **`data`** er navnet på datacasen i `losninger/<losning>/data/caser/`, uten `.yaml`, når løsningen har testdata
   ([testdataene](../felles/data/README.md)). Testcasen kopierer ikke personene eller fasiten.
 - **En test i `test/`** har i tillegg `losninger:`, med minst to løsninger den går gjennom.
-- **En runde som er kjørt, endres ikke.** Neste runde er en ny fil, med datoen i navnet.
+- **En runde som er kjørt, endres ikke.** Neste runde er en ny seksjon i `resultater.md` i push-mappa, med konfigversjonen øverst.
 - **Testplanen har et punkt per krav:** en overskrift med en yaml-blokk rett under som sier kravene punktet prøver.
   Riggen og resten av planen står som vanlig tekst.
 
