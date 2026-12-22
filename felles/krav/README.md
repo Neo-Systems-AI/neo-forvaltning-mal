@@ -4,18 +4,19 @@ Kravene er det som må holde, skrevet i steg 03 i løypa: ett per vilkår, regel
 fil per dimensjon med samme navn som i forståelsen (`krav/forlop.md`), og det som er felles for flere løsninger, i
 `felles/krav/`. Et krav sier hva som må holde; designet og oppsettet sier hvordan.
 
-Et krav er et item: `## <id> <tittel>`, en yaml-blokk rett under, og forklaringen som tekst.
+Et krav er et item: `## <id> <tittel>`, en yaml-blokk rett under, og forklaringen som tekst. Eksempelet under er
+oppdiktet, for å vise formen. Det er ikke et krav i dette repoet, og navnene peker ikke på noe som finnes.
 
 ````markdown
-## frist-tre-uker Søknaden behandles innen tre uker
+## eksempel-svarfrist Eksempel: søknaden får svar innen fristen
 
 ```yaml
 flyt: deterministisk
-hvorfor: Forskriften gir søkeren svar innen tre uker etter mottak.
+hvorfor: Eksempel. Forskriften gir søkeren svar innen en frist etter mottak.
 kilde: [K1, forstaelse/forlop.md#forløpet]
 blir:
-  - fil: oppsett/case-types/parkering.yaml
-  - steg: Teamet «Parkering» settes opp i Neo
+  - fil: oppsett/case-types/eksempel.yaml
+  - steg: Teamet «Eksempel» settes opp i Neo
     hvorfor: Team er miljø, ikke konfig
   - onske: Fristen vises i oversikten over sakene
     hvorfor: Neo viser ikke fristen der ennå
