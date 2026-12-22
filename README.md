@@ -83,7 +83,11 @@ godkjenner, og hvordan det håndheves, følger rutinene til den som eier repoet.
 ## Versjonen
 
 `VERSION` er malens versjon, og `verktoy` i `kunde.yaml` sier hvilken versjon av malen og `forvaltning` repoet er
-laget for. En nyere versjon tas inn for hånd, i en PR.
+laget for. Hver versjon av malen har taggen `v<versjon>`, satt på merge-commiten i malen når `VERSION` endres.
+
+Starten av økta sier fra når repoet er på en eldre mal enn pluginen er laget for. `/forvaltning:oppdater` tar inn
+endringene i malen fra repoets versjon til den nyeste, fil for fil: det dere ikke har endret, byttes, det dere har
+endret, slås sammen, og en konflikt avgjør dere. Den låste sjekken og `verktoy` følger med, og alt blir én PR.
 
 ## Lisens
 
