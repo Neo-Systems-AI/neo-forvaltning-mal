@@ -33,7 +33,7 @@ Det som trengs for å forstå kravet, og det som er uavklart.
   `felles/`), med anker: `forstaelse/forlop.md#forløpet`. Det som er felles, nås fra en løsning med
   `../../felles/forstaelse/roller-og-tilgang.md`.
 - **`blir`** er hva kravet ble, én linje per ting: `fil` (en konfigfil i `oppsett/`, fra roten:
-  `oppsett/<mappa for typen>/<navn>.yaml`), `steg` (noe et menneske gjør i Neo, også det Neo ikke skriver som fil ennå, som står i `ikke-med.md` i snapshotet)
+  `oppsett/<mappa for typen>/<navn>.yaml`), `steg` (noe som gjøres i Neo utenfor filene, også det Neo ikke skriver som fil ennå, som står i `ikke-med.md` i snapshotet)
   eller `onske` (noe Neo ikke har ennå). `steg` og `onske` har `hvorfor`. Det finnes ingen egen sporingsfil.
 - **`blir` kan stå tomt** mens løsningen er i `utkast`. Når den er `i-test` eller `i-bruk`, er et krav uten `blir`
   rødt. I `felles/krav/` er det gult.

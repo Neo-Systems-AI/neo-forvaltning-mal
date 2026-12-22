@@ -17,6 +17,6 @@ identiteter:
 - **Identitetene er testidentiteter:** testbrukere i Altinn (tt02), syntetiske personer fra Tenor, test-
   organisasjonsnumre og testkontoer. Aldri en ekte person.
 - **Ingen passord eller nøkler.** Personen logger inn selv, og passordet ligger der testidentiteten forvaltes.
-- **Rollen og teamet** settes opp i Neo av et menneske. De er miljø, ikke konfig.
+- **Rollen og teamet** setter agenten opp i sandkassen etter brukerens ja. De er miljø, ikke konfig.
 
 Sjekken stopper en persona uten `navn` eller `rolle`, og en persona med `hemmeligheter` eller en hemmelighet med verdi.
