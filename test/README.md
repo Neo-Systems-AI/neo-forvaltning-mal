@@ -6,7 +6,7 @@ Testene prøver oppsettet i Neo, skrevet i steg 07 og kjørt i steg 08, slik en 
 |---|---|
 | Testcasene for én løsning, én fil per sak | `losninger/<losning>/test/testcaser/<navn>.yaml` |
 | Testplanen, og det et menneske lager i sandkassen før runden | `losninger/<losning>/test/testplan.md` |
-| En runde i UI, med resultatene og funnene | `losninger/<losning>/test/runder/<ÅÅÅÅ-MM-DD>.md`, og `<ÅÅÅÅ-MM-DD>-2.md` for neste samme dag |
+| Rundene, funnene og overleveringen for en endring | `losninger/<losning>/push/<navn>/` ([push-mappa](#push-mappa)) |
 | Testene som går gjennom flere løsninger | `test/<navn>.yaml` |
 | Testbrukerne, felles for alle løsningene | `test/personaer/<navn>.yaml` ([personaene](personaer/README.md)) |
 
@@ -17,7 +17,7 @@ persona: saksbehandler        # test/personaer/saksbehandler.yaml
 inn:                          # saken slik kanalen leverer den
   mottatt: 2027-03-02
 forventet:
-  krav: [frist-tre-uker]      # kravene testcasen prøver
+  krav: [eksempel-svarfrist]      # kravene testcasen prøver
   utfall: avvist
 ```
 
@@ -37,7 +37,7 @@ forventet:
 ## p1 Søknaden kommer inn etter fristen
 
 ```yaml
-krav: [frist-tre-uker]
+krav: [eksempel-svarfrist]
 ```
 
 Saksbehandleren ser at fristen er passert, og avslaget foreslås.
@@ -45,6 +45,27 @@ Saksbehandleren ser at fristen er passert, og avslaget foreslås.
 
 - **Passord og nøkler** står aldri i en testcase eller en persona.
 
-Sjekken stopper en testcase uten `beskrivelse` eller `forventet.krav`, et krav som ikke finnes, en runde som ikke heter
-etter datoen, noe annet i `test/` i en løsning enn `testcaser/`, `testplan.md` og `runder/`, og et krav i løsningen
-uten et punkt i testplanen når testplanen finnes, og en `data` som ikke peker til en datacase i løsningen.
+## Push-mappa
+
+En endring av en løsning med ett formål er et push: den første versjonen, en ny regel, eller det en ny versjon av Neo
+krever. Alt pushet har etter at testplanen er skrevet, står i `losninger/<losning>/push/<navn>/`: hver runde i
+sandkassen, hver fiksrunde og hvert funn, til pushet er ferdig. Navnet har små bokstaver, tall og bindestrek
+(`forste-versjon`). En runde eller en fiksrunde får aldri en egen mappe eller en egen fil. Kravene, testplanen og
+datakartet står i løsningen og beskriver den slik den er nå; push-mappa er det som skjedde på veien dit.
+
+Sandkassen er kundens testrigg. Det som prøves der, er en konfigversjon: commiten som ble gjennomført, fra greina
+under løkka eller fra `main` etter merge.
+
+| Fila | Hva den er | Hvordan den skrives |
+|---|---|---|
+| `resultater.md` | Det som skjedde i hver runde, én seksjon per runde. Øverst i seksjonen: konfigversjonen (sha-en og greina), miljøet, versjonen av Neo, hvem som var med og tidsvinduet. Så resultatet per punkt i testplanen med beviset, det som ikke ble prøvd med grunnen, og innsatsen per steg | Den eneste loggen: en ny seksjon legges til, og en seksjon endres aldri etterpå |
+| `funnliste.md` | Alt som krever handling: én rad per funn med id-en, kilden (agenten, personen, Neo), steget, beviset, statusen og hjemmet (konfigen, testen, et ønske til Neo, metoden) | Én rad per funn, til det er løst eller avvist. Nytt belegg legges i raden som finnes |
+| `overlevering.md` | Neste steg øverst, med forutsetningene for det, hvor pushet står, og hvordan arbeidet tas opp igjen | Skrives om hver gang. Ingen historikk |
+| `bevis/` | Skjermbilder, opptak og logger fra rundene: png, jpg, gif, webp, json og txt | Navngitt med runden og punktet (`r2-i5.png`) |
+
+Ingen andre filer eller mapper. Bevisene har bare syntetiske testdata.
+
+Sjekken stopper en testcase uten `beskrivelse` eller `forventet.krav`, et krav som ikke finnes, noe annet i `test/` i
+en løsning enn `testcaser/` og `testplan.md` (også den gamle `runder/`), noe annet i en push-mappe enn det faste
+settet, et krav i løsningen uten et punkt i testplanen når testplanen finnes, og en `data` som ikke peker til en
+datacase i løsningen.

@@ -11,7 +11,8 @@ små bokstaver, tall og bindestrek (`losninger/parkering/`), og har bare dette:
 | Det som må holde, og hva hvert krav ble | `krav/` | [kravene](../felles/krav/README.md) |
 | Valgene, med avvikene fra mønstrene | `design/` | [designet](../felles/design/README.md) |
 | Datakartet, datacasene og dokumentene | `data/` | [testdataene](../felles/data/README.md) |
-| Testcasene, testplanen og rundene | `test/` | [testene](../test/README.md) |
+| Testcasene og testplanen | `test/` | [testene](../test/README.md) |
+| Rundene, funnene og overleveringen for hver endring | `push/<navn>/` | [push-mappa](../test/README.md#push-mappa) |
 
 En ny løsning lages i steg 02 i løypa, med mappa og `losning.yaml`; leddene fylles etter hvert som løypa går.
 **`felles/`** har de samme leddene, for det som gjelder alle løsningene ([`felles/`](../felles/README.md)). Noe annet
@@ -26,7 +27,8 @@ losninger/<losning>/
   krav/          én fil per dimensjon, med samme navn som i forståelsen
   design/
   data/          datakart.md, caser/, dokumenter/
-  test/          testcaser/, testplan.md, runder/
+  test/          testcaser/, testplan.md
+  push/<navn>/   resultater.md, funnliste.md, overlevering.md, bevis/
 ```
 
 ## `losning.yaml`
