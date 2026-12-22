@@ -42,10 +42,10 @@ Reglene, kort (Neo sjekker dem i planen):
 - **Ingen id-er.** En peker er nøkkelen til objektet den peker på. I en flyt står den som `ref:<type>:<nøkkel>`.
 - **Alle felt står med.** Fila er fasit for objektet; `null` betyr «ingen».
 - **Filnavnet er nøkkelen.** Får et objekt nytt navn i fila, må fila også få nytt navn.
-- **Det fila fjerner, blir stående i Neo.** Planen viser det som «blir stående», og det fjernes for hånd.
+- **Det fila fjerner, blir stående i Neo.** Planen viser det som «blir stående». Etter kundens ja fjerner agenten det i sandkassen.
 
 Det Neo ikke skriver som fil ennå (for eksempel skjemaer, lagrede visninger, saksnummeret og Innsikt), står i
-`ikke-med.md` i snapshotet. Det som gjøres for hånd i Neo, står på kravet det gjelder, som et steg
+`ikke-med.md` i snapshotet. Det som gjøres i Neo utenfor filene, står på kravet det gjelder, som et steg
 (`blir: { steg, hvorfor }`), ikke her.
 
 ## Formen

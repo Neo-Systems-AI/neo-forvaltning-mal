@@ -5,7 +5,7 @@ Testene prøver oppsettet i Neo, skrevet i steg 05 og kjørt i steg 09, slik en 
 | Hva | Hvor |
 |---|---|
 | Testcasene for én løsning, én fil per sak | `losninger/<losning>/test/testcaser/<navn>.yaml` |
-| Testplanen, og det et menneske lager i sandkassen før runden | `losninger/<losning>/test/testplan.md` |
+| Testplanen, og det som lages i sandkassen før runden | `losninger/<losning>/test/testplan.md` |
 | Rundene, funnene og overleveringen for en endring | `losninger/<losning>/push/<navn>/` ([push-mappa](#push-mappa)) |
 | Testene som går gjennom flere løsninger | `test/<navn>.yaml` |
 | Testbrukerne, felles for alle løsningene | `test/personaer/<navn>.yaml` ([personaene](personaer/README.md)) |

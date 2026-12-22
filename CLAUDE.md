@@ -28,6 +28,10 @@ Hver mappe har en README med formen, og hvilket steg i løypa som skriver der. L
   under løkka (bygg, gjennomfør, test, før funnene, rett) gjennomføres en committet konfigversjon fra greina, og runden
   viser til den. `main` er det som er godkjent: greina merges med en godkjent PR når runden er ren, og `main`
   gjennomføres etter merge. Kundens org-admin promoterer til produksjonen i Neo, og bare fra det som er godkjent.
+- **Agenten gjør stegene i sandkassen selv,** med maskinklienten eller brukerens innlogging i UI: slår en flyt av og på,
+  publiserer en veiviser, lager det Neo ikke skriver som fil ennå, og tar snapshot etterpå. Et menneske gjør bare det som
+  krever en ekte identitet (ID-porten, BankID, Entra), en hemmelighet, eller brukerens ja (tilgang for personer, sletting,
+  og alt i produksjonen).
 - **Det som endres i Neo, er like gyldig.** Oppsettet kan endres både i Neo og i filene; ta snapshot før hver plan, og
   ta det som er endret i Neo, inn i `oppsett/` i samme PR. Planen sender alle filene og ville ellers satt det tilbake.
 - **Generert er generert:** `snapshots/` og `reports/` skrives av `forvaltning`, ikke for hånd.
