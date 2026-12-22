@@ -41,7 +41,7 @@ losninger/                    én mappe per løsning: losning.yaml, kilder/, for
 integrasjoner/                systemene Neo kobles til: hos-kunden.md, og det systemet trenger fra Neo
 test/                         testene som går gjennom flere løsninger
   personaer/                  testbrukerne, felles for alle løsningene
-oppsett/                      konfigen i Neos format, én fil per objekt (steg 05)
+oppsett/                      konfigen i Neos format, én fil per objekt (steg 06)
 snapshots/                    det som kjører i hvert miljø, skrevet av forvaltning
 reports/                      planene fra Neo, skrevet av forvaltning
 .claude/neo.config.json       hvelvet, miljøene i Neo, maskinklienten, og én del per system. Ingen hemmeligheter
