@@ -10,8 +10,8 @@ kunde:
   navn: "Eksempel kommune"
   organisasjonsnummer: ""
 
-# Den som godkjenner en endring. Hvordan godkjenningen håndheves (regler for main, CODEOWNERS eller annet), følger
-# rutinene til den som eier repoet.
+# Den som godkjenner endringene i løsningene før de merges, når eieren av repoet vil ha en godkjenner. Står den tom,
+# merger agenten selv når sjekken er grønn. Hvordan dere skrur til, står i README.md, under «Godkjenningen».
 godkjenner:
   navn: ""
   github: ""
@@ -23,5 +23,5 @@ forvalter:
 
 # Versjonene repoet er laget for.
 verktoy:
-  mal: "0.11.1"
-  forvaltning: "0.12.0"
+  mal: "0.12.0"
+  forvaltning: "0.13.0"

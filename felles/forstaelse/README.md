@@ -10,7 +10,7 @@ som mangler, synes som en tom seksjon og ikke som et hull.
 | Løsningen | `forlop.md` | Fasene fra henvendelse til arkiv, med frister og kontrollpunkter |
 | Løsningen | `data-og-regler.md` | Egenskapene saken har, og betingelsene på dem |
 | Løsningen | `dokumenter.md` | Det som kommer inn og det som går ut, med maler og skjerming |
-| `felles/` | `roller-og-tilgang.md` | Hvem som gjør hva, godkjenner og ser hva, teamene, og inhabilitet |
+| `felles/` | `roller-og-tilgang.md` | Hvem som gjør hva, godkjenner og ser hva, teamene, og inhabilitet. Under «De som forvalter oppsettet»: hvem som arbeider i repoet, med brukernavnet i GitHub, rollen og hva de kan fra før, så start ikke spør igjen |
 | `felles/` | `spraket.md` | Hvordan kunden skriver, også tekst en agent skriver |
 | `felles/` | `parter-og-kanaler.md` | Hvem kunden har med å gjøre, og kanalene inn og ut |
 | `felles/` | `systemer.md` | Systemene rundt, og det som skal oppdateres der |
