@@ -2,39 +2,65 @@
 
 Hvert system Neo kobles til hos kunden (Altinn, arkivet, Maskinporten, Entra, KS Fiks …) har en mappe her, med navnet
 på systemet i små bokstaver. Hvordan et system settes opp, er likt for alle kunder og står i oppskriften i `docs/` i
-pluginen til systemet. Her står hvor langt denne kunden er kommet.
+pluginen til systemet. Her står hvor langt denne kunden er kommet, med beviset for hvert steg.
 
 | Hva | Hvor |
 |---|---|
-| Det kunden selv gjør, med status og hvem | `integrasjoner/<system>/hos-kunden.md` |
+| Stegene hos kunden, med status, hvem og beviset | `integrasjoner/<system>/hos-kunden.md` |
 | Det systemet trenger fra Neo, for eksempel Altinn-appen | `integrasjoner/<system>/<navn>/` |
-| Oppsettet av systemet (nøklene ligger i hvelvet, med faste navn) | `<system>` i `.claude/neo.config.json` |
+| Verdiene som ikke er hemmelige (klient-ID, scopes, integrasjons-ID, rollen, miljøet) | `<system>` i `.claude/neo.config.json` |
+| Hemmelighetene | Hvelvet, med faste navn |
+| Identitetene for innloggingen i systemene | Personaene i [`test/personaer/`](../test/personaer/README.md) |
 
 Noe annet i mappa til et system er rødt. Lista kunden jobber fra, på tvers av systemene, skrives ut av sjekken
 (`sjekk.mjs hos-kunden` i pluginen `forvaltning`); den står ikke i repoet.
 
 Oppskriften for hvert system står i `docs/` i pluginen til systemet (`altinn`, `documaster`, `entra`, `fiks`, `krr`,
-`maskinporten`), og hvordan en flyt bruker en integrasjon, i mønstrene i `solution` (`11-integrasjoner.md`).
+`maskinporten`), og hvordan en flyt bruker en integrasjon, i mønstrene i `solution` (`11-integrasjoner.md`). Oppsettet
+gjøres med `/forvaltning:integrasjoner`.
+
+## Det Neo skal ha
+
+Det finnes ikke noe eget format for integrasjonene. Det Neo skal ha, regnes ut av det som står:
+
+- **Integrasjonene og postboksene sandkassen trenger,** av pekerne i `oppsett/`: `ref:integration:<type>/<navn>` og
+  `ref:mailbox:<leverandør>/<adresse>`. Navnet på integrasjonen i Neo er nøyaktig det pekeren sier. Integrasjonene er
+  per miljø: produksjonen får sine egne.
+- **Verdiene,** av systemets del av `.claude/neo.config.json`, med stiene pluginen for systemet beskriver.
+- **Hemmelighetene,** av navnene pluginene sier at de trenger, i hvelvet.
+
+`integrasjoner.mjs` i pluginen `forvaltning` holder dette mot sandkassen, config-fila, hvelvet og `hos-kunden.md`, og
+sier per system hva som mangler og neste steg. Trappa viser det samme i trinn 7.
 
 ## `hos-kunden.md`
 
-En oppgave er et item: `## <id> <tittel>` og en yaml-blokk rett under.
+Et steg er et item: `## <id> <tittel>` og en yaml-blokk rett under. Stegene kommer fra oppskriften, med tilgangen
+først.
 
 ````markdown
 ## delegering Deleger tilgangen i Altinn til Neo
 
 ```yaml
-status: ikke-startet       # ikke-startet, i-gang eller ferdig
+status: ferdig             # ikke-startet, i-gang eller ferdig
 hvem: Hovedadministratoren i Altinn
 etter: [maskinporten/klient]
+bevis:
+  dato: 2027-01-12
+  hvordan: ui              # api, ui, bruker eller kan-ikke
+  hva: "Delegeringen til KS står i tilgangsstyringen i tt02"
 ```
 
 Det som er spesielt for denne kunden. Fremgangsmåten står i oppskriften.
 ````
 
-- **`hvem`** er rollen hos kunden som gjør det, ikke et navn.
-- **`etter`** er oppgavene som må være ferdige først: `<id>` i samme system, eller `<system>/<id>` i et annet. De
+- **`hvem`** er rollen hos kunden som gjør steget, eller som agenten logger inn som. Ikke et navn.
+- **`etter`** er stegene som må være ferdige først: `<id>` i samme system, eller `<system>/<id>` i et annet. De
   finnes.
+- **`bevis`** viser at steget er gjort, og står når steget er verifisert. `dato` er dagen det ble verifisert. `hvordan`
+  er `api` (et kall eller en kommando), `ui` (agenten leste siden), `bruker` (brukeren så det i UI og svarte) eller
+  `kan-ikke` (steget kan ikke verifiseres). `hva` sier hva som ble sjekket, og svaret, eller hvorfor det ikke kan
+  verifiseres.
+- **Et steg står ikke som ferdig uten bevis.**
 
 ## Nøklene
 
@@ -43,12 +69,14 @@ Nøklene ligger bare i hvelvet til den som eier dem (kundens for kundens systeme
 `maskinporten--<klient>-nokkel`, `neo--sandkasse-klient`. README-en til hver plugin sier hvilke den bruker.
 
 - **Ingen referanser i repoet.** Ingen `hemmeligheter`, `$env` eller `kilde` i config-fila.
-- **Én kommando legger dem inn,** og hvordan står i `/forvaltning:nokler`: den viser hva pluginene som er på,
-  trenger, og om det står i hvelvet. Når en plugin eller en klient kommer til, kjøres den igjen.
+- **Et menneske legger dem inn,** og hvordan står i `/forvaltning:nokler`: den viser hva pluginene som er på,
+  trenger, og om det står i hvelvet. Når et system lager en hemmelighet, stopper agenten før verdien vises, og gir
+  kommandoen som legger den rett i hvelvet.
 - **Skriptene henter nøkkelen fra hvelvet for kjøringen,** med personens egen innlogging, og ingen kopi lagres lokalt.
   I en jobb i GitHub har jobbens hemmeligheter de samme navnene, med store bokstaver og `_`.
 - **Klienter, sertifikater, kontoer og delegeringer** hører til kunden, og lages i kundens navn.
 
-Sjekken stopper en oppgave uten gyldig `status` eller `hvem`, en id som er brukt før, en `etter` som ikke finnes, en
-referanse eller `hemmeligheter` i config-fila, en hemmelighet med verdi i config-fila eller i hvilken som helst YAML-fil
-i `integrasjoner/`, og en `hemmeligheter.yaml`.
+Sjekken stopper et steg uten gyldig `status` eller `hvem`, en id som er brukt før, en `etter` som ikke finnes, et
+`bevis` uten `dato`, gyldig `hvordan` eller `hva`, en referanse eller `hemmeligheter` i config-fila, en hemmelighet med
+verdi i config-fila eller i hvilken som helst YAML-fil i `integrasjoner/`, og en `hemmeligheter.yaml`. Et steg som er
+ferdig uten bevis, er gult.
