@@ -1,23 +1,29 @@
 # Integrasjonene
 
-Hvert system Neo kobles til hos kunden (Altinn, arkivet, Maskinporten, Entra, KS Fiks …) har en mappe her, med navnet
-på systemet i små bokstaver. Hvordan et system settes opp, er likt for alle kunder og står i oppskriften i `docs/` i
-pluginen til systemet. Her står hvor langt denne kunden er kommet, med beviset for hvert steg.
+Hvert system Neo kobles til hos kunden (Altinn, arkivet, KS Fiks …) har en mappe her, og det har også hver utsteder av
+klientene integrasjonene logger inn med (Maskinporten, kundens Entra ID). Mappa har navnet på pluginen til systemet
+eller utstederen. Hvordan de settes opp, er likt for alle kunder og står i oppskriften i `docs/` i pluginen. Her står
+hvor langt denne kunden er kommet, med beviset for hvert steg.
+
+Begrepene er Neos egne. Systemet er den eksterne parten. Integrasjonen er Neos kobling til systemet, med typen Neo har;
+et system kan ha flere typer. Klientene er identitetene integrasjonen logger inn med, og utstederen er den som utsteder
+en klient. En integrasjon kan ha flere klienter, og et system kan utstede klienter selv. Klienten lages før
+integrasjonen, fordi integrasjonen trenger den. Begrepene er definert i `docs/modellen.md` i pluginen `forvaltning`.
 
 | Hva | Hvor |
 |---|---|
 | Stegene hos kunden, med status, hvem, om agenten eller et menneske gjør dem, og beviset | `integrasjoner/<system>/hos-kunden.md` |
 | Det systemet trenger fra Neo, for eksempel Altinn-appen | `integrasjoner/<system>/<navn>/` |
-| Verdiene som ikke er hemmelige (klient-ID, scopes, integrasjons-ID, rollen, miljøet) | `<system>` i `.claude/neo.config.json` |
+| Verdiene som ikke er hemmelige (klient-ID, scopes, integrasjons-ID, rollen, miljøet, og utstederen når klienten kan ha flere) | `<system>` i `.claude/neo.config.json` |
 | Hemmelighetene | Hvelvet, med faste navn |
 | Identitetene for innloggingen i systemene | Personaene i [`test/personaer/`](../test/personaer/README.md) |
 
 Noe annet i mappa til et system er rødt. Lista kunden jobber fra, på tvers av systemene, skrives ut av sjekken
 (`sjekk.mjs hos-kunden` i pluginen `forvaltning`), med bare menneskestegene; den står ikke i repoet.
 
-Oppskriften for hvert system står i `docs/` i pluginen til systemet (`altinn`, `documaster`, `entra`, `fiks`, `krr`,
-`maskinporten`), og hvordan en flyt bruker en integrasjon, i mønstrene i `solution` (`11-integrasjoner.md`). Oppsettet
-gjøres med `/forvaltning:integrasjoner`.
+Hver plugin sier selv hva den er mot Neo, i manifestet sitt (`neo-plugin.json`): hvilke typer et system har, klientene
+til hver type med utstederne og scopene, og verdiene og hemmelighetene per type. Hvordan en flyt bruker en integrasjon, står i
+mønstrene i `solution` (`11-integrasjoner.md`). Oppsettet gjøres med `/forvaltning:integrasjoner`.
 
 ## Det Neo skal ha
 
@@ -26,11 +32,25 @@ Det finnes ikke noe eget format for integrasjonene. Det Neo skal ha, regnes ut a
 - **Integrasjonene og postboksene sandkassen trenger,** av pekerne i `oppsett/`: `ref:integration:<type>/<navn>` og
   `ref:mailbox:<leverandør>/<adresse>`. Navnet på integrasjonen i Neo er nøyaktig det pekeren sier. Integrasjonene er
   per miljø: produksjonen får sine egne.
-- **Verdiene,** av systemets del av `.claude/neo.config.json`, med stiene pluginen for systemet beskriver.
-- **Hemmelighetene,** av navnene pluginene sier at de trenger, i hvelvet.
+- **Klientene til hver integrasjon,** av manifestet til systemet, med scopene hver klient skal ha. Kan en klient ha
+  flere utstedere, sier config-fila hvilken kunden bruker.
+- **Verdiene,** av systemets og utstederens del av `.claude/neo.config.json`, med stiene manifestene beskriver. Bare
+  typene som er i bruk, teller.
+- **Hemmelighetene,** av navnene manifestene sier at typene trenger, i hvelvet.
+
+En type er i bruk når en peker i `oppsett/` viser til den, eller når config-fila sier det. Innloggingen,
+provisjoneringen og en postboks ingen flyt sender fra, har ingen peker, så de sies under `neo.iBruk`, per slag:
+
+```json
+"neo": { "iBruk": { "innlogging": ["ENTRA_ID"], "provisjonering": ["SCIM"] } }
+```
+
+Slagene er `integrasjoner`, `postbokser`, `innlogging` og `provisjonering`. En integrasjon som skal settes opp før en
+flyt viser til den, sies på samme måte. En type som finnes i sandkassen uten å være i bruk, er til informasjon.
 
 `integrasjoner.mjs` i pluginen `forvaltning` holder dette mot sandkassen, config-fila, hvelvet og `hos-kunden.md`, og
-sier per system hva som mangler og neste steg. Trappa viser det samme i trinn 7.
+sier per system og per utsteder hva som mangler og neste steg. Trappa viser det samme i trinn 7. En type ingen plugin
+kjenner, er en gul rad: pluginene oppdateres med `/forvaltning:oppdater`.
 
 ## `hos-kunden.md`
 
@@ -58,8 +78,8 @@ Det som er spesielt for denne kunden. Fremgangsmåten står i oppskriften.
 - **`gjor`** sier hvem som gjør steget: `agent` (i nettleseren med innloggingen til `hvem`, eller med API) eller
   `menneske` (en ekte identitet, en hemmelighet eller et ja). Lista kunden jobber fra, viser bare `menneske`. Et steg
   uten `gjor` står i lista, og er gult.
-- **`etter`** er stegene som må være ferdige først: `<id>` i samme system, eller `<system>/<id>` i et annet. De
-  finnes.
+- **`etter`** er stegene som må være ferdige først: `<id>` i samme mappe, eller `<mappe>/<id>` i en annen, for
+  eksempel fra systemet til utstederen av klienten. De finnes.
 - **`bevis`** viser at steget er gjort, og står når steget er verifisert. `dato` er dagen det ble verifisert. `hvordan`
   er `api` (et kall eller en kommando), `ui` (agenten leste siden), `bruker` (brukeren så det i UI og svarte) eller
   `kan-ikke` (steget kan ikke verifiseres). `hva` sier hva som ble sjekket, og svaret, eller hvorfor det ikke kan

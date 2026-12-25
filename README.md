@@ -48,7 +48,7 @@ felles/                       det som gjelder alle løsningene, med de samme led
   krav/                       kravene flere løsninger deler (steg 03)
   design/                     valgene for flere løsninger eller hele org-en (steg 04)
 losninger/                    én mappe per løsning: losning.yaml, kilder/, forstaelse/, krav/, design/, test/
-integrasjoner/                systemene Neo kobles til: hos-kunden.md, og det systemet trenger fra Neo
+integrasjoner/                systemene og utstederne av klientene: hos-kunden.md, og det systemet trenger fra Neo
 test/                         testene som går gjennom flere løsninger
   personaer/                  testbrukerne, felles for alle løsningene
 oppsett/                      konfigen i Neos format, én fil per objekt (steg 06)
