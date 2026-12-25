@@ -1,7 +1,8 @@
 # Personaene
 
-En persona er en testbruker: en person med rolle og team i Neo, og identitetene den trenger i systemene rundt. Samme
-persona brukes i alle løsningene, én fil per persona.
+En persona er en testbruker eller en som setter opp systemene: en person med rolle og team i Neo, og identitetene den
+trenger i systemene rundt. Samme persona brukes i alle løsningene og i oppsettet av integrasjonene, én fil per persona.
+Agenten leser identiteten her før den logger inn, og spør ikke på nytt.
 
 ```yaml
 # test/personaer/saksbehandler.yaml: testcasene skriver «persona: saksbehandler»
@@ -10,13 +11,43 @@ rolle: saksbehandler                 # jobbrollen i Neo
 team: [parkering]
 identiteter:
   neo: { epost: sara@test.example }
-  altinn: { fnr: "<testbruker i tt02>" }
-  idporten: { fnr: "<syntetisk person fra Tenor>" }
+  idporten: { miljo: test, innlogging: testid, fnr: "<syntetisk person fra Tenor>" }
+  altinn: { miljo: tt02, innlogging: testid, fnr: "<syntetisk person fra Tenor>" }
 ```
 
-- **Identitetene er testidentiteter:** testbrukere i Altinn (tt02), syntetiske personer fra Tenor, test-
-  organisasjonsnumre og testkontoer. Aldri en ekte person.
+```yaml
+# test/personaer/oppsett.yaml: den som setter opp integrasjonene
+navn: Den som setter opp integrasjonene
+rolle: administrator
+team: []
+identiteter:
+  neo: { epost: "<brukerens egen innlogging i sandkassen>" }
+  samarbeidsportalen: { miljo: test, innlogging: testid, fnr: "<syntetisk daglig leder fra Tenor>", handler-for: "<testorganisasjonen>", rettighet: Selvbetjening av klienter i ID-porten/Maskinporten }
+  fiks-forvaltning: { miljo: test, innlogging: testid, fnr: "<syntetisk daglig leder fra Tenor>", handler-for: "<testorganisasjonen>", rettighet: administrator for organisasjonen }
+  ansattporten: { miljo: produksjon, innlogging: egen, handler-for: "<kundens organisasjonsnummer>", rettighet: Selvbetjening av klienter i ID-porten/Maskinporten }
+```
+
+## Identitetene
+
+Én nøkkel per system: `neo`, `idporten`, `altinn`, `ansattporten`, `samarbeidsportalen`, `fiks-forvaltning`,
+`altinn-studio`, `entra`, `documaster` eller `tenor`. Hver identitet sier det som trengs for å logge inn:
+
+| Feltet | Hva |
+|---|---|
+| `miljo` | Miljøet i systemet: `test`, `tt02` eller `produksjon` |
+| `innlogging` | `testid`: TestID i ID-porten test, som en syntetisk person. `egen`: personens egen innlogging, en ekte identitet |
+| `fnr` | Fødselsnummeret til den syntetiske personen, bare med `testid` |
+| `handler-for` | Organisasjonsnummeret identiteten handler for |
+| `rettighet` | Rollen eller rettigheten identiteten må ha i systemet |
+| `epost` | Brukernavnet i Neo eller Entra |
+
+- **Bare testidentiteter står med fødselsnummer:** syntetiske personer fra Tenor (måneden er lagt til 80) og
+  testorganisasjoner. Aldri en ekte person. Måneden lagt til 40 er et H-nummer, og det er en ekte person.
+- **En ekte identitet** (`innlogging: egen`) er personens egen innlogging, for eksempel i produksjon. Den står uten
+  fødselsnummer: bare systemet, miljøet, organisasjonen og rettigheten.
 - **Ingen passord eller nøkler.** Personen logger inn selv, og passordet ligger der testidentiteten forvaltes.
 - **Rollen og teamet** setter agenten opp i sandkassen etter brukerens ja. De er miljø, ikke konfig.
 
-Sjekken stopper en persona uten `navn` eller `rolle`, og en persona med `hemmeligheter` eller en hemmelighet med verdi.
+Sjekken stopper en persona uten `navn` eller `rolle`, en persona med `hemmeligheter` eller en hemmelighet med verdi, et
+fødselsnummer som ikke er syntetisk, et fødselsnummer på en egen innlogging, en annen `innlogging` enn `testid` og
+`egen`, og et `handler-for` som ikke er et gyldig organisasjonsnummer. Et system den ikke kjenner, er gult.
