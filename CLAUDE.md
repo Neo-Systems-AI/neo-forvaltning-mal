@@ -29,8 +29,8 @@ Hver mappe har en README med formen, og hvilket steg i løypa som skriver der. L
   under løkka (bygg, gjennomfør, test, før funnene, rett) gjennomføres en committet konfigversjon fra greina, og runden
   viser til den. `main` er det som gjelder: greina merges når runden er ren og sjekken er grønn, og `main`
   gjennomføres etter merge. Agenten merger selv. Står det en godkjenner i `kunde.yaml`, godkjenner hen endringene i
-  løsningene før merge, og krever GitHub en godkjenning, ber agenten om den. Kundens org-admin promoterer til
-  produksjonen i Neo, og bare fra `main`.
+  `oppsett/`, med planen, før merge: godkjenningen er en godkjennende review på PR-en fra `godkjenner.github`. Krever
+  GitHub en godkjenning, ber agenten om den. Kundens org-admin promoterer til produksjonen i Neo, og bare fra `main`.
 - **Agenten gjør stegene i sandkassen selv,** med maskinklienten eller brukerens innlogging i UI: slår en flyt av og på,
   publiserer en veiviser, lager det Neo ikke skriver som fil ennå, og tar snapshot etterpå. Integrasjonene settes opp
   med `/forvaltning:integrasjoner`: tilgangen først, stegene i kundens systemer med brukerens innlogging, og hvert steg

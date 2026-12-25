@@ -10,8 +10,9 @@ kunde:
   navn: "Eksempel kommune"
   organisasjonsnummer: ""
 
-# Den som godkjenner endringene i løsningene før de merges, når eieren av repoet vil ha en godkjenner. Står den tom,
-# merger agenten selv når sjekken er grønn. Hvordan dere skrur til, står i README.md, under «Godkjenningen».
+# Den som godkjenner endringene i oppsett/, med planen, før de merges, når eieren av repoet vil ha en godkjenner.
+# Står den tom, merger agenten selv når sjekken er grønn. Hvordan dere skrur til, står i README.md, under
+# «Godkjenningen».
 godkjenner:
   navn: ""
   github: ""

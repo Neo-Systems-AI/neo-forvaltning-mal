@@ -5,12 +5,12 @@
 ## Planen fra Neo
 
 <!-- Planen fra Neo (`reports/plan-sandkasse.md`): per fil hva som opprettes, endres eller avvises i sandkassen, og
-hvorfor, det som blir stående i Neo, og det som er i Neo uten fil. Godkjenningen av PR-en er godkjenningen av denne
-planen. -->
+hvorfor, det som blir stående i Neo, og det som er i Neo uten fil. Har dere en godkjenner, er godkjenningen av PR-en
+godkjenningen av denne planen. -->
 
 ## Hva saksbehandlerne vil merke
 
-## Etter godkjenningen
+## Etter merge
 
 - [ ] Merget, og gjennomført i sandkassen fra `main`, fil for fil
 - [ ] Snapshot av sandkassen etterpå, og testet der

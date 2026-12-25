@@ -82,10 +82,11 @@ styring dere vil ha i GitHub, avgjør dere, og agenten følger det dere har valg
 
 | Dere vil | Dere setter | Da |
 |---|---|---|
-| At en person godkjenner endringene i løsningene | `godkjenner` i `kunde.yaml`, med navnet og brukernavnet i GitHub | ber agenten godkjenneren om å godkjenne PR-er som endrer `oppsett/`, med planen, før merge. Oppsettet av repoet og integrasjonene merger den fortsatt selv |
+| At en person godkjenner endringene i løsningene | `godkjenner` i `kunde.yaml`, med navnet og brukernavnet i GitHub | ber agenten godkjenneren om en godkjennende review på PR-er som endrer `oppsett/`, med planen, og merger når den er gitt. Oppsettet av repoet og integrasjonene merger den fortsatt selv |
 | At GitHub håndhever det | Regler for `main` (Settings → Rules → Rulesets) som krever PR, at `check` er grønn, og en godkjenning; eventuelt en `CODEOWNERS` | ber agenten om godkjenningen på hver PR reglene gjelder, og merger når den er gitt |
 
-Uten noen av delene er `check` det som stopper en endring.
+Uten noen av delene er `check` det som stopper en endring. En tom `godkjenner` er et gyldig valg, og ingen spør dere
+om å fylle den ut.
 
 ## Versjonen
 
