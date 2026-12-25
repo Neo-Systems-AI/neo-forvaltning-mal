@@ -6,14 +6,14 @@ pluginen til systemet. Her står hvor langt denne kunden er kommet, med beviset 
 
 | Hva | Hvor |
 |---|---|
-| Stegene hos kunden, med status, hvem og beviset | `integrasjoner/<system>/hos-kunden.md` |
+| Stegene hos kunden, med status, hvem, om agenten eller et menneske gjør dem, og beviset | `integrasjoner/<system>/hos-kunden.md` |
 | Det systemet trenger fra Neo, for eksempel Altinn-appen | `integrasjoner/<system>/<navn>/` |
 | Verdiene som ikke er hemmelige (klient-ID, scopes, integrasjons-ID, rollen, miljøet) | `<system>` i `.claude/neo.config.json` |
 | Hemmelighetene | Hvelvet, med faste navn |
 | Identitetene for innloggingen i systemene | Personaene i [`test/personaer/`](../test/personaer/README.md) |
 
 Noe annet i mappa til et system er rødt. Lista kunden jobber fra, på tvers av systemene, skrives ut av sjekken
-(`sjekk.mjs hos-kunden` i pluginen `forvaltning`); den står ikke i repoet.
+(`sjekk.mjs hos-kunden` i pluginen `forvaltning`), med bare menneskestegene; den står ikke i repoet.
 
 Oppskriften for hvert system står i `docs/` i pluginen til systemet (`altinn`, `documaster`, `entra`, `fiks`, `krr`,
 `maskinporten`), og hvordan en flyt bruker en integrasjon, i mønstrene i `solution` (`11-integrasjoner.md`). Oppsettet
@@ -43,6 +43,7 @@ først.
 ```yaml
 status: ferdig             # ikke-startet, i-gang eller ferdig
 hvem: Hovedadministratoren i Altinn
+gjor: menneske             # agent eller menneske
 etter: [maskinporten/klient]
 bevis:
   dato: 2027-01-12
@@ -54,29 +55,33 @@ Det som er spesielt for denne kunden. Fremgangsmåten står i oppskriften.
 ````
 
 - **`hvem`** er rollen hos kunden som gjør steget, eller som agenten logger inn som. Ikke et navn.
+- **`gjor`** sier hvem som gjør steget: `agent` (i nettleseren med innloggingen til `hvem`, eller med API) eller
+  `menneske` (en ekte identitet, en hemmelighet eller et ja). Lista kunden jobber fra, viser bare `menneske`. Et steg
+  uten `gjor` står i lista, og er gult.
 - **`etter`** er stegene som må være ferdige først: `<id>` i samme system, eller `<system>/<id>` i et annet. De
   finnes.
 - **`bevis`** viser at steget er gjort, og står når steget er verifisert. `dato` er dagen det ble verifisert. `hvordan`
   er `api` (et kall eller en kommando), `ui` (agenten leste siden), `bruker` (brukeren så det i UI og svarte) eller
   `kan-ikke` (steget kan ikke verifiseres). `hva` sier hva som ble sjekket, og svaret, eller hvorfor det ikke kan
   verifiseres.
-- **Et steg står ikke som ferdig uten bevis.**
+- **Ferdig uten bevis er gult** (⚠️) i sjekken, i trappa og i `integrasjoner.mjs`, og er neste steg til beviset er
+  ført. Hvordan et steg verifiseres, står i README-en til pluginen `solution`, under «Løkka».
 
 ## Nøklene
 
 Nøklene ligger bare i hvelvet til den som eier dem (kundens for kundens systemer). Config-fila sier bare hvilket hvelv
 (`"hvelv": "kv-kunde"`), og pluginene bestemmer navnene, i formen `<system>--<navn>`: `fiks--integrasjon-passord`,
-`maskinporten--<klient>-nokkel`, `neo--sandkasse-klient`. README-en til hver plugin sier hvilke den bruker.
+`neo--sandkasse-klient`. README-en til hver plugin sier hvilke den bruker.
 
 - **Ingen referanser i repoet.** Ingen `hemmeligheter`, `$env` eller `kilde` i config-fila.
-- **Et menneske legger dem inn,** og hvordan står i `/forvaltning:nokler`: den viser hva pluginene som er på,
-  trenger, og om det står i hvelvet. Når et system lager en hemmelighet, stopper agenten før verdien vises, og gir
-  kommandoen som legger den rett i hvelvet.
+- **Et menneske legger dem inn.** `/forvaltning:nokler` viser hva pluginene som er på, trenger, og om det står i
+  hvelvet. Når et system viser en hemmelighet, gjelder regelen i `docs/hvelvet.md` i pluginen `forvaltning`, under
+  «Når et system viser en hemmelighet».
 - **Skriptene henter nøkkelen fra hvelvet for kjøringen,** med personens egen innlogging, og ingen kopi lagres lokalt.
   I en jobb i GitHub har jobbens hemmeligheter de samme navnene, med store bokstaver og `_`.
 - **Klienter, sertifikater, kontoer og delegeringer** hører til kunden, og lages i kundens navn.
 
-Sjekken stopper et steg uten gyldig `status` eller `hvem`, en id som er brukt før, en `etter` som ikke finnes, et
-`bevis` uten `dato`, gyldig `hvordan` eller `hva`, en referanse eller `hemmeligheter` i config-fila, en hemmelighet med
-verdi i config-fila eller i hvilken som helst YAML-fil i `integrasjoner/`, og en `hemmeligheter.yaml`. Et steg som er
-ferdig uten bevis, er gult.
+Sjekken stopper et steg uten gyldig `status` eller `hvem`, en `gjor` som ikke er `agent` eller `menneske`, en id som
+er brukt før, en `etter` som ikke finnes, et `bevis` uten `dato`, gyldig `hvordan` eller `hva`, en referanse eller
+`hemmeligheter` i config-fila, en hemmelighet med verdi i config-fila eller i hvilken som helst YAML-fil i
+`integrasjoner/`, og en `hemmeligheter.yaml`. Et steg som er ferdig uten bevis, eller som mangler `gjor`, er gult.

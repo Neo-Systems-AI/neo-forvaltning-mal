@@ -42,7 +42,7 @@ identiteter:
 | `epost` | Brukernavnet i Neo eller Entra |
 
 - **Bare testidentiteter står med fødselsnummer:** syntetiske personer fra Tenor (måneden er lagt til 80) og
-  testorganisasjoner. Aldri en ekte person.
+  testorganisasjoner. Aldri en ekte person. Måneden lagt til 40 er et H-nummer, og det er en ekte person.
 - **En ekte identitet** (`innlogging: egen`) er personens egen innlogging, for eksempel i produksjon. Den står uten
   fødselsnummer: bare systemet, miljøet, organisasjonen og rettigheten.
 - **Ingen passord eller nøkler.** Personen logger inn selv, og passordet ligger der testidentiteten forvaltes.
