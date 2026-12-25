@@ -7,10 +7,11 @@
     "byEnv": {
       "sandkasse": {
         "mcpServer": "neo-sandkasse",
-        "url": "https://<neo-adresse>",
+        "url": "https://<adressen til API-et i Neo>",
+        "webUrl": "https://<adressen til Neo i nettleseren>",
         "apiClient": { "clientId": "<klient-id for maskinklienten i sandkassen>" }
       },
-      "produksjon": { "mcpServer": "neo-produksjon", "url": "https://<neo-adresse>" }
+      "produksjon": { "mcpServer": "neo-produksjon", "url": "", "webUrl": "" }
     }
   }
 }

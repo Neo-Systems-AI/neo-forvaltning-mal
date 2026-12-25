@@ -1,8 +1,8 @@
 # neo-forvaltning-mal
 
 Malen for et repo med oppsettet i [Neo](https://neosystems.ai) som filer: løsningene, det som er felles for org-en,
-og integrasjonene, med kildene og kravene de bygger på. Endringene går gjennom en PR, og godkjenneren godkjenner dem
-før noe skrives til Neo. `type` i `kunde.yaml` sier hva slags repo det er:
+og integrasjonene, med kildene og kravene de bygger på. Endringene går gjennom en PR med sjekken grønn, og dere
+avgjør selv om noen skal godkjenne dem før merge. `type` i `kunde.yaml` sier hva slags repo det er:
 
 - **`kunde`:** oppsettet for én kommune eller virksomhet.
 - **`standard`:** standardløsninger som en partner eller Neo eier, og som kundene tar i bruk.
@@ -74,11 +74,19 @@ sha256 i `.github/workflows/check.yml` og `.claude/method.json`; `scripts/las-ma
 ## Godkjenningen
 
 Fra repoet endres bare sandkassen, kundens testrigg. Under løkka gjennomføres en committet konfigversjon fra greina;
-`main` er det som er godkjent, og gjennomføres etter merge. Produksjonen får bare det som er godkjent, promotert av
-kundens org-admin.
-Det som endres i Neo, er like gyldig, og tas inn i `oppsett/` med snapshotet før neste plan. Hvem som
-godkjenner, og hvordan det håndheves, følger rutinene til den som eier repoet. Et forslag, ikke et krav: regler for
-`main` (Settings → Rules → Rulesets) som krever PR og at `check` er grønn, og eventuelt en `CODEOWNERS`.
+`main` er det som gjelder, og gjennomføres etter merge. Produksjonen får bare det som står på `main`, promotert av
+kundens org-admin. Det som endres i Neo, er like gyldig, og tas inn i `oppsett/` med snapshotet før neste plan.
+
+**I utgangspunktet merger agenten selv** når sjekken er grønn. Under oppsettet samler den verdiene i én PR. Hvor mye
+styring dere vil ha i GitHub, avgjør dere, og agenten følger det dere har valgt:
+
+| Dere vil | Dere setter | Da |
+|---|---|---|
+| At en person godkjenner endringene i løsningene | `godkjenner` i `kunde.yaml`, med navnet og brukernavnet i GitHub | ber agenten godkjenneren om en godkjennende review på PR-er som endrer `oppsett/`, med planen, og merger når den er gitt. Oppsettet av repoet og integrasjonene merger den fortsatt selv |
+| At GitHub håndhever det | Regler for `main` (Settings → Rules → Rulesets) som krever PR, at `check` er grønn, og en godkjenning; eventuelt en `CODEOWNERS` | ber agenten om godkjenningen på hver PR reglene gjelder, og merger når den er gitt |
+
+Uten noen av delene er `check` det som stopper en endring. En tom `godkjenner` er et gyldig valg, og ingen spør dere
+om å fylle den ut.
 
 ## Versjonen
 
