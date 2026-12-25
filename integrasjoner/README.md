@@ -6,9 +6,9 @@ eller utstederen. Hvordan de settes opp, er likt for alle kunder og står i opps
 hvor langt denne kunden er kommet, med beviset for hvert steg.
 
 Begrepene er Neos egne. Systemet er den eksterne parten. Integrasjonen er Neos kobling til systemet, med typen Neo har;
-et system kan ha flere typer. Klienten er identiteten integrasjonen logger inn med, og utstederen er den som utsteder
-den. Klienten lages før integrasjonen, fordi integrasjonen trenger den. Noen integrasjoner har ingen klient: de logger
-inn med et sertifikat eller et passord direkte.
+et system kan ha flere typer. Klientene er identitetene integrasjonen logger inn med, og utstederen er den som utsteder
+en klient. En integrasjon kan ha flere klienter, og et system kan utstede klienter selv. Klienten lages før
+integrasjonen, fordi integrasjonen trenger den. Begrepene er definert i `docs/modellen.md` i pluginen `forvaltning`.
 
 | Hva | Hvor |
 |---|---|
@@ -21,8 +21,8 @@ inn med et sertifikat eller et passord direkte.
 Noe annet i mappa til et system er rødt. Lista kunden jobber fra, på tvers av systemene, skrives ut av sjekken
 (`sjekk.mjs hos-kunden` i pluginen `forvaltning`), med bare menneskestegene; den står ikke i repoet.
 
-Hver plugin sier selv hva den er mot Neo, i manifestet sitt (`neo-plugin.json`): hvilke typer et system har, hvilke
-utstedere klienten kan ha, og verdiene og hemmelighetene per type. Hvordan en flyt bruker en integrasjon, står i
+Hver plugin sier selv hva den er mot Neo, i manifestet sitt (`neo-plugin.json`): hvilke typer et system har, klientene
+til hver type med utstederne og scopene, og verdiene og hemmelighetene per type. Hvordan en flyt bruker en integrasjon, står i
 mønstrene i `solution` (`11-integrasjoner.md`). Oppsettet gjøres med `/forvaltning:integrasjoner`.
 
 ## Det Neo skal ha
@@ -32,11 +32,21 @@ Det finnes ikke noe eget format for integrasjonene. Det Neo skal ha, regnes ut a
 - **Integrasjonene og postboksene sandkassen trenger,** av pekerne i `oppsett/`: `ref:integration:<type>/<navn>` og
   `ref:mailbox:<leverandør>/<adresse>`. Navnet på integrasjonen i Neo er nøyaktig det pekeren sier. Integrasjonene er
   per miljø: produksjonen får sine egne.
-- **Klienten til hver integrasjon,** av manifestet til systemet. Kan klienten ha flere utstedere, sier config-fila
-  hvilken kunden bruker.
+- **Klientene til hver integrasjon,** av manifestet til systemet, med scopene hver klient skal ha. Kan en klient ha
+  flere utstedere, sier config-fila hvilken kunden bruker.
 - **Verdiene,** av systemets og utstederens del av `.claude/neo.config.json`, med stiene manifestene beskriver. Bare
-  typene kunden bruker, teller.
+  typene som er i bruk, teller.
 - **Hemmelighetene,** av navnene manifestene sier at typene trenger, i hvelvet.
+
+En type er i bruk når en peker i `oppsett/` viser til den, eller når config-fila sier det. Innloggingen,
+provisjoneringen og en postboks ingen flyt sender fra, har ingen peker, så de sies under `neo.iBruk`, per slag:
+
+```json
+"neo": { "iBruk": { "innlogging": ["ENTRA_ID"], "provisjonering": ["SCIM"] } }
+```
+
+Slagene er `integrasjoner`, `postbokser`, `innlogging` og `provisjonering`. En integrasjon som skal settes opp før en
+flyt viser til den, sies på samme måte. En type som finnes i sandkassen uten å være i bruk, er til informasjon.
 
 `integrasjoner.mjs` i pluginen `forvaltning` holder dette mot sandkassen, config-fila, hvelvet og `hos-kunden.md`, og
 sier per system og per utsteder hva som mangler og neste steg. Trappa viser det samme i trinn 7. En type ingen plugin
