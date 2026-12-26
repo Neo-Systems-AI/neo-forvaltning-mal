@@ -33,9 +33,9 @@ Hver mappe har en README med formen, og hvilket steg i løypa som skriver der. L
   GitHub en godkjenning, ber agenten om den. Kundens org-admin promoterer til produksjonen i Neo, og bare fra `main`.
 - **Agenten gjør stegene i sandkassen selv,** med maskinklienten eller brukerens innlogging i UI: slår en flyt av og på,
   publiserer en veiviser, lager det Neo ikke skriver som fil ennå, og tar snapshot etterpå. Integrasjonene settes opp
-  med `/forvaltning:integrasjoner`: tilgangen først, stegene i kundens systemer med brukerens innlogging, og hvert steg
-  verifisert før det neste. I `hos-kunden.md` er `hvem` rollen hos kunden, og `gjor` sier om agenten eller et menneske
-  gjør steget. Hva et menneske gjør, og hvordan et steg verifiseres, står i README-en til pluginen `solution`, under
+  med `/forvaltning:integrasjoner`: tilgangen først, stegene i kundens systemer med identiteten i personaen, og hvert
+  steg verifisert før det neste. Integrasjonene er per miljø i Neo: i `hos-kunden.md` står statusen og beviset per
+  miljø, `hvem` er rollen hos kunden, og `gjor` sier om agenten eller et menneske gjør steget. Hva et menneske gjør, og hvordan et steg verifiseres, står i README-en til pluginen `solution`, under
   «Løkka».
 - **Det som endres i Neo, er like gyldig.** Oppsettet kan endres både i Neo og i filene; ta snapshot før hver plan, og
   ta det som er endret i Neo, inn i `oppsett/` i samme PR. Planen sender alle filene og ville ellers satt det tilbake.
