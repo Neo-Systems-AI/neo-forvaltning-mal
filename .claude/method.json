@@ -1,4 +1,4 @@
 {
   "setup": [],
-  "check": "f=\"$(mktemp -d)/sjekk.mjs\" && curl -fsSL https://raw.githubusercontent.com/Neo-Systems-AI/neo-forvaltning/sjekk-v4.7.0/plugins/forvaltning/scripts/sjekk.mjs -o \"$f\" && echo \"91969195de14718be07bd641498a9f9694cf5fd55c1f982cd5b548a0e00d5e12  $f\" | shasum -a 256 -c - >/dev/null && node \"$f\" --base origin/main"
+  "check": "f=\"$(mktemp -d)/sjekk.mjs\" && curl -fsSL https://raw.githubusercontent.com/Neo-Systems-AI/neo-forvaltning/sjekk-v4.8.0/plugins/forvaltning/scripts/sjekk.mjs -o \"$f\" && echo \"3cc61c01bcab8aeb5a8fc8a735d1cedad97a73ea0e2b96c037bc7069db22f4a3  $f\" | shasum -a 256 -c - >/dev/null && node \"$f\" --base origin/main"
 }

@@ -2,7 +2,7 @@
 
 En persona er en testbruker eller en som setter opp systemene: en person med rolle og team i Neo, og identitetene den
 trenger i systemene rundt. Samme persona brukes i alle løsningene og i oppsettet av integrasjonene, én fil per persona.
-Agenten leser identiteten her før den logger inn, og spør ikke på nytt.
+Agenten leser identiteten her før den logger inn, og spør ikke personen om det som står her.
 
 ```yaml
 # test/personaer/saksbehandler.yaml: testcasene skriver «persona: saksbehandler»
@@ -35,9 +35,9 @@ identiteter:
 | Feltet | Hva |
 |---|---|
 | `miljo` | Miljøet i systemet: `test`, `tt02` eller `produksjon` |
-| `innlogging` | `testid`: TestID i ID-porten test, som en syntetisk person. `egen`: personens egen innlogging, en ekte identitet |
+| `innlogging` | `testid`: en syntetisk person med TestID i et testmiljø; agenten logger inn selv. `egen`: en ekte identitet; personen logger alltid inn selv |
 | `fnr` | Fødselsnummeret til den syntetiske personen, bare med `testid` |
-| `handler-for` | Organisasjonsnummeret identiteten handler for |
+| `handler-for` | Organisasjonsnummeret identiteten handler for. Agenten velger den virksomheten etter innloggingen |
 | `rettighet` | Rollen eller rettigheten identiteten må ha i systemet |
 | `epost` | Brukernavnet i Neo eller Entra |
 
@@ -45,7 +45,13 @@ identiteter:
   testorganisasjoner. Aldri en ekte person. Måneden lagt til 40 er et H-nummer, og det er en ekte person.
 - **En ekte identitet** (`innlogging: egen`) er personens egen innlogging, for eksempel i produksjon. Den står uten
   fødselsnummer: bare systemet, miljøet, organisasjonen og rettigheten.
-- **Ingen passord eller nøkler.** Personen logger inn selv, og passordet ligger der testidentiteten forvaltes.
+- **Ingen passord eller nøkler.** TestID har ikke passord. Agenten skriver aldri et passord eller en engangskode, så
+  en testbruker som logger inn med passord, for eksempel MinID i test, føres som `egen`: personen logger inn.
+- **Hvem som logger inn, følger `innlogging`,** ikke systemet. Regelen står ett sted: «Innloggingen i et system» i
+  `docs/oppsettet.md` i pluginen `forvaltning`.
+- **Personaen velges ut fra organisasjonen.** En klient hører til en organisasjon (`organisasjon` på klienten i
+  `.claude/neo.config.json`, ellers kundens), og agenten logger inn som personaen som handler for den. Har klientene
+  hver sin organisasjon, har hver organisasjon sin persona.
 - **Rollen og teamet** setter agenten opp i sandkassen etter brukerens ja. De er miljø, ikke konfig.
 
 Sjekken stopper en persona uten `navn` eller `rolle`, en persona med `hemmeligheter` eller en hemmelighet med verdi, et

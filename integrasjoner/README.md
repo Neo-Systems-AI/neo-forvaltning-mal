@@ -3,7 +3,7 @@
 Hvert system Neo kobles til hos kunden (Altinn, arkivet, KS Fiks …) har en mappe her, og det har også hver utsteder av
 klientene integrasjonene logger inn med (Maskinporten, kundens Entra ID). Mappa har navnet på pluginen til systemet
 eller utstederen. Hvordan de settes opp, er likt for alle kunder og står i oppskriften i `docs/` i pluginen. Her står
-hvor langt denne kunden er kommet, med beviset for hvert steg.
+hvor langt denne kunden er kommet i hvert miljø i Neo, med beviset for hvert steg.
 
 Begrepene er Neos egne. Systemet er den eksterne parten. Integrasjonen er Neos kobling til systemet, med typen Neo har;
 et system kan ha flere typer. Klientene er identitetene integrasjonen logger inn med, og utstederen er den som utsteder
@@ -12,14 +12,16 @@ integrasjonen, fordi integrasjonen trenger den. Begrepene er definert i `docs/mo
 
 | Hva | Hvor |
 |---|---|
-| Stegene hos kunden, med status, hvem, om agenten eller et menneske gjør dem, og beviset | `integrasjoner/<system>/hos-kunden.md` |
+| Stegene hos kunden, med hvem, om agenten eller et menneske gjør dem, og statusen og beviset per miljø i Neo | `integrasjoner/<system>/hos-kunden.md` |
 | Det systemet trenger fra Neo, for eksempel Altinn-appen | `integrasjoner/<system>/<navn>/` |
-| Verdiene som ikke er hemmelige (klient-ID, scopes, integrasjons-ID, rollen, miljøet, og utstederen når klienten kan ha flere) | `<system>` i `.claude/neo.config.json` |
+| Verdiene som ikke er hemmelige (klient-ID, scopes, integrasjons-ID, rollen, miljøet, og utstederen når klienten kan ha flere) | `<system>` i `.claude/neo.config.json`, og `<system>.byEnv.<miljø>` for det som er ulikt per miljø |
+| Organisasjonen en klient hører til, når den ikke er kundens egen | `organisasjon` på klienten, hos utstederen: `maskinporten.klienter.<navn>.organisasjon` |
 | Hemmelighetene | Hvelvet, med faste navn |
 | Identitetene for innloggingen i systemene | Personaene i [`test/personaer/`](../test/personaer/README.md) |
 
 Noe annet i mappa til et system er rødt. Lista kunden jobber fra, på tvers av systemene, skrives ut av sjekken
-(`sjekk.mjs hos-kunden` i pluginen `forvaltning`), med bare menneskestegene; den står ikke i repoet.
+(`sjekk.mjs hos-kunden` i pluginen `forvaltning`), med bare menneskestegene, per miljø (`--miljo sandkasse` gir ett);
+den står ikke i repoet.
 
 Hver plugin sier selv hva den er mot Neo, i manifestet sitt (`neo-plugin.json`): hvilke typer et system har, klientene
 til hver type med utstederne og scopene, og verdiene og hemmelighetene per type. Hvordan en flyt bruker en integrasjon, står i
@@ -49,8 +51,30 @@ Slagene er `integrasjoner`, `postbokser`, `innlogging` og `provisjonering`. En i
 flyt viser til den, sies på samme måte. En type som finnes i sandkassen uten å være i bruk, er til informasjon.
 
 `integrasjoner.mjs` i pluginen `forvaltning` holder dette mot sandkassen, config-fila, hvelvet og `hos-kunden.md`, og
-sier per system og per utsteder hva som mangler og neste steg. Trappa viser det samme i trinn 7. En type ingen plugin
-kjenner, er en gul rad: pluginene oppdateres med `/forvaltning:oppdater`.
+sier per system og per utsteder hvorfor det er med, hva som mangler, og neste steg. Den måler ett miljø, sandkassen,
+og sier det. En type ingen plugin kjenner, er en gul rad i den samme oversikten: pluginene oppdateres med `/forvaltning:oppdater`.
+
+## Per miljø
+
+Integrasjonene er per miljø i Neo. Et steg som er ferdig i produksjonen, er ikke ferdig i sandkassen, og en verdi fra
+det ene miljøet gjelder ikke i det andre.
+
+- **Stegene** står én gang, med statusen og beviset per miljø (`miljo` på steget, under).
+- **Verdiene** som er ulike i miljøene, står under `<system>.byEnv.<miljø>`, på samme sti som ellers. Det som står rett
+  under `<system>`, gjelder alle miljøene:
+
+  ```json
+  "fiks": {
+    "klient": "fiks",
+    "byEnv": {
+      "sandkasse": { "miljo": "test", "integrasjon": "<ID-en i Fiks forvaltning i test>" },
+      "produksjon": { "miljo": "produksjon" }
+    }
+  }
+  ```
+
+- **En verdi uten bevis i miljøet er ikke verifisert der.** `integrasjoner.mjs` viser den som «ikke verifisert i
+  sandkasse» til et bevis i sandkassen lister stien (`verdier` i beviset). Til da brukes den ikke.
 
 ## `hos-kunden.md`
 
@@ -61,31 +85,44 @@ først.
 ## delegering Deleger tilgangen i Altinn til Neo
 
 ```yaml
-status: ferdig             # ikke-startet, i-gang eller ferdig
 hvem: Hovedadministratoren i Altinn
 gjor: menneske             # agent eller menneske
 etter: [maskinporten/klient]
-bevis:
-  dato: 2027-01-12
-  hvordan: ui              # api, ui, bruker eller kan-ikke
-  hva: "Delegeringen til KS står i tilgangsstyringen i tt02"
+miljo:
+  sandkasse:
+    status: ferdig         # ikke-startet, i-gang, ferdig eller gjelder-ikke
+    bevis:
+      dato: 2027-01-12
+      hvordan: ui          # api, ui, bruker eller kan-ikke
+      hva: "Delegeringen til KS står i tilgangsstyringen i tt02"
+      verdier: []          # stiene i config-fila som ble lest tilbake i steget
+  produksjon:
+    status: ikke-startet
 ```
 
 Det som er spesielt for denne kunden. Fremgangsmåten står i oppskriften.
 ````
 
+- **`miljo`** har statusen og beviset per miljø i Neo (`sandkasse`, `produksjon`). Et miljø som ikke står der, er ikke
+  startet, og et steg uten `miljo` er ikke startet noe sted. `gjelder-ikke` er for et steg miljøet ikke trenger, med
+  `hvorfor`: `sandkasse: { status: gjelder-ikke, hvorfor: "Piloten bruker en syntetisk virksomhet i test" }`. Det teller
+  som unnagjort for `etter`.
 - **`hvem`** er rollen hos kunden som gjør steget, eller som agenten logger inn som. Ikke et navn.
-- **`gjor`** sier hvem som gjør steget: `agent` (i nettleseren med innloggingen til `hvem`, eller med API) eller
-  `menneske` (en ekte identitet, en hemmelighet eller et ja). Lista kunden jobber fra, viser bare `menneske`. Et steg
-  uten `gjor` står i lista, og er gult.
+- **`gjor`** sier hvem som gjør steget: `agent` (i nettleseren eller med API) eller `menneske` (en ekte identitet, en
+  hemmelighet eller et ja). Hvem som logger inn, følger identiteten i personaen, slik «Innloggingen i et system» i
+  `docs/oppsettet.md` i pluginen `forvaltning` sier. Lista kunden jobber fra, viser bare `menneske`. Et steg uten
+  `gjor` står i lista, og er gult.
 - **`etter`** er stegene som må være ferdige først: `<id>` i samme mappe, eller `<mappe>/<id>` i en annen, for
   eksempel fra systemet til utstederen av klienten. De finnes.
 - **`bevis`** viser at steget er gjort, og står når steget er verifisert. `dato` er dagen det ble verifisert. `hvordan`
   er `api` (et kall eller en kommando), `ui` (agenten leste siden), `bruker` (brukeren så det i UI og svarte) eller
   `kan-ikke` (steget kan ikke verifiseres). `hva` sier hva som ble sjekket, og svaret, eller hvorfor det ikke kan
-  verifiseres.
-- **Ferdig uten bevis er gult** (⚠️) i sjekken, i trappa og i `integrasjoner.mjs`, og er neste steg til beviset er
-  ført. Hvordan et steg verifiseres, står i README-en til pluginen `solution`, under «Løkka».
+  verifiseres. `verdier` er stiene i config-fila som ble lest tilbake fra systemet i steget
+  (`maskinporten.klienter.fiks.clientId`), uten `byEnv`.
+- **Ferdig uten bevis er gult** (⚠️) i sjekken og i `integrasjoner.mjs`, og er neste steg til beviset er ført. Hvordan
+  et steg verifiseres, står i README-en til pluginen `solution`, under «Løkka».
+- **Formen fra før statusen ble per miljø** (`status` og `bevis` rett på steget, uten `miljo`) leses fortsatt, og er
+  gul: den sier ikke hvilket miljø den gjelder. Flytt `status` og `bevis` inn under miljøet beviset er fra.
 
 ## Nøklene
 
@@ -101,7 +138,10 @@ Nøklene ligger bare i hvelvet til den som eier dem (kundens for kundens systeme
   I en jobb i GitHub har jobbens hemmeligheter de samme navnene, med store bokstaver og `_`.
 - **Klienter, sertifikater, kontoer og delegeringer** hører til kunden, og lages i kundens navn.
 
-Sjekken stopper et steg uten gyldig `status` eller `hvem`, en `gjor` som ikke er `agent` eller `menneske`, en id som
-er brukt før, en `etter` som ikke finnes, et `bevis` uten `dato`, gyldig `hvordan` eller `hva`, en referanse eller
+Sjekken stopper et steg uten `hvem`, en `miljo` med et miljø Neo ikke har eller en ugyldig `status`, `gjelder-ikke`
+uten `hvorfor`, `status` eller `bevis` rett på steget sammen med `miljo`, en `gjor` som ikke er `agent` eller
+`menneske`, en id som er brukt før, en `etter` som ikke finnes, et `bevis` uten `dato`, gyldig `hvordan` eller `hva`,
+`byEnv` med et miljø Neo ikke har, en referanse eller
 `hemmeligheter` i config-fila, en hemmelighet med verdi i config-fila eller i hvilken som helst YAML-fil i
-`integrasjoner/`, og en `hemmeligheter.yaml`. Et steg som er ferdig uten bevis, eller som mangler `gjor`, er gult.
+`integrasjoner/`, og en `hemmeligheter.yaml`. Et steg som er ferdig uten bevis, eller som mangler `gjor`, er gult, og
+det er også formen uten `miljo`.
