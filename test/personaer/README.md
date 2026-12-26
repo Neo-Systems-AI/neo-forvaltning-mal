@@ -45,7 +45,8 @@ identiteter:
   testorganisasjoner. Aldri en ekte person. Måneden lagt til 40 er et H-nummer, og det er en ekte person.
 - **En ekte identitet** (`innlogging: egen`) er personens egen innlogging, for eksempel i produksjon. Den står uten
   fødselsnummer: bare systemet, miljøet, organisasjonen og rettigheten.
-- **Ingen passord eller nøkler.** TestID har ikke passord. Et passord til en ekte identitet har bare personen.
+- **Ingen passord eller nøkler.** TestID har ikke passord. Agenten skriver aldri et passord eller en engangskode, så
+  en testbruker som logger inn med passord, for eksempel MinID i test, føres som `egen`: personen logger inn.
 - **Hvem som logger inn, følger `innlogging`,** ikke systemet. Regelen står ett sted: «Innloggingen i et system» i
   `docs/oppsettet.md` i pluginen `forvaltning`.
 - **Personaen velges ut fra organisasjonen.** En klient hører til en organisasjon (`organisasjon` på klienten i

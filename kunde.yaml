@@ -24,5 +24,5 @@ forvalter:
 
 # Versjonene repoet er laget for.
 verktoy:
-  mal: "0.12.0"
-  forvaltning: "0.13.0"
+  mal: "0.13.0"
+  forvaltning: "0.14.0"

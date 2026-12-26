@@ -52,7 +52,7 @@ flyt viser til den, sies på samme måte. En type som finnes i sandkassen uten �
 
 `integrasjoner.mjs` i pluginen `forvaltning` holder dette mot sandkassen, config-fila, hvelvet og `hos-kunden.md`, og
 sier per system og per utsteder hvorfor det er med, hva som mangler, og neste steg. Den måler ett miljø, sandkassen,
-og sier det. En type ingen plugin kjenner, er en gul rad i trappa: pluginene oppdateres med `/forvaltning:oppdater`.
+og sier det. En type ingen plugin kjenner, er en gul rad i den samme oversikten: pluginene oppdateres med `/forvaltning:oppdater`.
 
 ## Per miljø
 
@@ -105,7 +105,7 @@ Det som er spesielt for denne kunden. Fremgangsmåten står i oppskriften.
 
 - **`miljo`** har statusen og beviset per miljø i Neo (`sandkasse`, `produksjon`). Et miljø som ikke står der, er ikke
   startet, og et steg uten `miljo` er ikke startet noe sted. `gjelder-ikke` er for et steg miljøet ikke trenger, med
-  `hvorfor`: `sandkasse: { status: gjelder-ikke, hvorfor: "Piloten bruker testorganisasjonen fra KS" }`. Det teller
+  `hvorfor`: `sandkasse: { status: gjelder-ikke, hvorfor: "Piloten bruker en syntetisk virksomhet i test" }`. Det teller
   som unnagjort for `etter`.
 - **`hvem`** er rollen hos kunden som gjør steget, eller som agenten logger inn som. Ikke et navn.
 - **`gjor`** sier hvem som gjør steget: `agent` (i nettleseren eller med API) eller `menneske` (en ekte identitet, en
