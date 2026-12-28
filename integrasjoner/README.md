@@ -35,7 +35,8 @@ Det finnes ikke noe eget format for integrasjonene. Det Neo skal ha, regnes ut a
   `ref:mailbox:<leverandør>/<adresse>`. Navnet på integrasjonen i Neo er nøyaktig det pekeren sier. Integrasjonene er
   per miljø: produksjonen får sine egne.
 - **Integrasjonene stegene kaller med uten en peker,** av stegtypene i flytene. Koblingen til integrasjonen settes da
-  i organisasjonen (`integrationId: org`), og en integrasjon av typen i sandkassen er nok.
+  i organisasjonen (`integrationId: org`). Typen er da i bruk. At en integrasjon av typen finnes i sandkassen, sier ikke
+  at steget er koblet til den: `etablert.mjs` viser hvert steg som står ukoblet.
 - **Klientene til hver integrasjon,** av manifestet til systemet, med scopene hver klient skal ha. Kan en klient ha
   flere utstedere, sier config-fila hvilken kunden bruker.
 - **Verdiene,** av systemets og utstederens del av `.claude/neo.config.json`, med stiene manifestene beskriver. Bare
@@ -99,7 +100,7 @@ miljo:
       hvordan: ui          # api, ui, bruker eller kan-ikke
       hva: "Delegeringen til KS står i tilgangsstyringen i tt02"
       verdier: []          # stiene i config-fila som ble lest tilbake i steget
-      dekker: []           # nøklene satt-opp.mjs viser for det maskinklienten ikke kan lese, når steget dekker det
+      dekker: []           # nøklene etablert.mjs viser for det maskinklienten ikke kan lese, når steget dekker det
   produksjon:
     status: ikke-startet
 ```
@@ -122,9 +123,9 @@ Det som er spesielt for denne kunden. Fremgangsmåten står i oppskriften.
   er `api` (et kall eller en kommando), `ui` (agenten leste siden), `bruker` (brukeren så det i UI og svarte) eller
   `kan-ikke` (steget kan ikke verifiseres). `hva` sier hva som ble sjekket, og svaret, eller hvorfor det ikke kan
   verifiseres. `verdier` er stiene i config-fila som ble lest tilbake fra systemet i steget
-  (`maskinporten.klienter.fiks.clientId`), uten `byEnv`. `dekker` er nøklene `satt-opp.mjs` i pluginen `forvaltning`
+  (`maskinporten.klienter.fiks.clientId`), uten `byEnv`. `dekker` er nøklene `etablert.mjs` i pluginen `forvaltning`
   viser for det maskinklienten ikke kan lese i Neo, for eksempel en evne på en integrasjon
-  (`evne:<typen>/<navnet>/<evnen>`). Før verdien nøyaktig slik `satt-opp.mjs` skriver den ut under raden. En nøkkel som
+  (`evne:<typen>/<navnet>/<evnen>`). Før verdien nøyaktig slik `etablert.mjs` skriver den ut under raden. En nøkkel som
   står inn for en fil, slutter med fingeravtrykket av fila (`@` og tolv tegn), slik `felles/krav/README.md` sier.
   Beviset gjør raden grønn.
 - **Ferdig uten bevis er gult** (⚠️) i sjekken og i `integrasjoner.mjs`, og er neste steg til beviset er ført. Hvordan
