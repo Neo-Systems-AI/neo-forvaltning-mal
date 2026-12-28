@@ -78,7 +78,8 @@ Fra repoet endres bare sandkassen, kundens testrigg. Under løkka gjennomføres 
 kundens org-admin. Det som endres i Neo, er like gyldig, og tas inn i `oppsett/` med snapshotet før neste plan.
 
 **Agenten merger selv** når runden er ren og sjekken er grønn. Under etableringen samler den alt i én PR, og merger
-når sandkassen er etablert. Hvor mye styring dere vil ha, avgjør dere, og dere setter den i GitHub:
+den én gang; når, står i «Etableringen» i `docs/oppsettet.md` i pluginen `forvaltning`. Hvor mye styring dere vil ha,
+avgjør dere, og dere setter den i GitHub:
 
 | Dere vil | Dere setter | Da |
 |---|---|---|
