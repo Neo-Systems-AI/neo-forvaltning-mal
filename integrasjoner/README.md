@@ -121,7 +121,9 @@ Det som er spesielt for denne kunden. Fremgangsmåten står i oppskriften.
   verifiseres. `verdier` er stiene i config-fila som ble lest tilbake fra systemet i steget
   (`maskinporten.klienter.fiks.clientId`), uten `byEnv`. `dekker` er nøklene `klar.mjs` i pluginen `forvaltning` viser
   for det maskinklienten ikke kan lese i Neo, for eksempel en evne på en integrasjon
-  (`evne:ALTINN_APPS/<navnet>/send_correspondence`). Beviset gjør raden grønn.
+  (`evne:<typen>/<navnet>/<evnen>`). Før verdien nøyaktig slik `klar.mjs` skriver den ut under raden. En nøkkel som
+  står inn for en fil, slutter med fingeravtrykket av fila (`@` og tolv tegn), slik `felles/krav/README.md` sier.
+  Beviset gjør raden grønn.
 - **Ferdig uten bevis er gult** (⚠️) i sjekken og i `integrasjoner.mjs`, og er neste steg til beviset er ført. Hvordan
   et steg verifiseres, står i README-en til pluginen `solution`, under «Løkka».
 - **Formen fra før statusen ble per miljø** (`status` og `bevis` rett på steget, uten `miljo`) leses fortsatt, og er
