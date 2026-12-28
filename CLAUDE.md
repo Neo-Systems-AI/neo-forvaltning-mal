@@ -11,7 +11,7 @@ Hver mappe har en README med formen, og hvilket steg i løypa som skriver der. L
 
 | Hva | Hvor |
 |---|---|
-| Hvem som eier løsningene, godkjenneren, forvalteren, versjonene | `kunde.yaml` |
+| Hvem som eier løsningene, løsningseieren, forvalteren, versjonene | `kunde.yaml` |
 | Hvelvet, miljøene i Neo, maskinklienten, og oppsettet av hvert system | `.claude/neo.config.json` |
 | Det som gjelder alle løsningene | [`felles/`](felles/README.md) |
 | Målene, og prosessene som kan bli løsninger | [`felles/landskapet/`](felles/landskapet/README.md) |

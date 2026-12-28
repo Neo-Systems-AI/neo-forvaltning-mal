@@ -10,10 +10,10 @@ kunde:
   navn: "Eksempel kommune"
   organisasjonsnummer: ""
 
-# Den som eier valgene om løsningene hos kunden: agenten legger valgene fram for hen, og kjenner hen igjen i
-# repoet. Kan stå tom. Feltet er ikke en regel for merge: om noen skal godkjenne før merge, settes i GitHub, slik
-# README.md sier under «Godkjenningen».
-godkjenner:
+# Løsningseieren: den som eier valgene om løsningene hos kunden. Agenten legger valgene fram for hen, og kjenner hen
+# igjen i repoet. Kan stå tom. Feltet er ikke en regel for merge: om noen skal godkjenne før merge, settes i GitHub,
+# slik README.md sier under «Godkjenningen».
+losningseier:
   navn: ""
   github: ""
 
@@ -24,5 +24,5 @@ forvalter:
 
 # Versjonene repoet er laget for.
 verktoy:
-  mal: "0.15.0"
-  forvaltning: "0.16.0"
+  mal: "0.16.0"
+  forvaltning: "0.17.0"

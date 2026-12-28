@@ -55,7 +55,12 @@ identiteter:
 - **Personaen velges ut fra organisasjonen.** En klient hører til en organisasjon (`organisasjon` på klienten i
   `.claude/neo.config.json`, ellers kundens), og agenten logger inn som personaen som handler for den. Har klientene
   hver sin organisasjon, har hver organisasjon sin persona.
-- **Rollen og teamet** setter agenten opp i sandkassen etter brukerens ja. De er miljø, ikke konfig.
+- **Personaen er et medlem i organisasjonen, valgt inn i sandkassen.** En sandkasse som er koblet til organisasjonen,
+  har ingen egne medlemmer: de speiles fra organisasjonen, med de samme rollene. Personaen må derfor finnes som medlem
+  i organisasjonen med rollen i `rolle`, og velges inn i sandkassen av en administrator i organisasjonen, innlogget i
+  Neo. Det er et menneskesteg: agenten gjør det ikke med maskinklienten. Før en testrunde ser agenten i medlemslista
+  i sandkassen, med brukerens innlogging, at personaen står der med rollen.
+- **Teamet** setter agenten opp i sandkassen etter brukerens ja. Det er miljø, ikke konfig.
 
 Sjekken stopper en persona uten `navn` eller `rolle`, en persona med `hemmeligheter` eller en hemmelighet med verdi, et
 fødselsnummer som ikke er syntetisk, et fødselsnummer på en egen innlogging, en annen `innlogging` enn `testid` og

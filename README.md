@@ -40,7 +40,7 @@ Hele treet finnes fra start, og hver mappe har en README som sier hva som står 
 som skriver det. Les den før du skriver i mappa.
 
 ```text
-kunde.yaml                    hvem som eier løsningene (type), godkjenneren, forvalteren og versjonene
+kunde.yaml                    hvem som eier løsningene (type), løsningseieren, forvalteren og versjonene
 felles/                       det som gjelder alle løsningene, med de samme leddene som en løsning
   kilder/                     det løsningene bygger på, ordrett med opphav eller koblet til (start og steg 01)
   forstaelse/                 roller, språket, partene og kanalene, systemene, porteføljen (start og steg 01)
@@ -84,7 +84,7 @@ mye styring dere vil ha, avgjør dere, og dere setter den i GitHub:
 |---|---|---|
 | At en person godkjenner endringene før merge | Regler for `main` (Settings → Rules → Rulesets) som krever PR, at `check` er grønn, og en godkjenning; eventuelt en `CODEOWNERS` | ber agenten om godkjenningen på hver PR reglene gjelder, og merger når den er gitt |
 
-Uten regler i GitHub er `check` det som stopper en endring. `godkjenner` i `kunde.yaml` er ikke en regel for merge,
+Uten regler i GitHub er `check` det som stopper en endring. `losningseier` i `kunde.yaml` er ikke en regel for merge,
 og kan stå tom.
 
 ## Versjonen
