@@ -96,6 +96,7 @@ miljo:
       hvordan: ui          # api, ui, bruker eller kan-ikke
       hva: "Delegeringen til KS står i tilgangsstyringen i tt02"
       verdier: []          # stiene i config-fila som ble lest tilbake i steget
+      dekker: []           # nøklene klar.mjs viser for det maskinklienten ikke kan lese, når steget dekker det
   produksjon:
     status: ikke-startet
 ```
@@ -118,7 +119,9 @@ Det som er spesielt for denne kunden. Fremgangsmåten står i oppskriften.
   er `api` (et kall eller en kommando), `ui` (agenten leste siden), `bruker` (brukeren så det i UI og svarte) eller
   `kan-ikke` (steget kan ikke verifiseres). `hva` sier hva som ble sjekket, og svaret, eller hvorfor det ikke kan
   verifiseres. `verdier` er stiene i config-fila som ble lest tilbake fra systemet i steget
-  (`maskinporten.klienter.fiks.clientId`), uten `byEnv`.
+  (`maskinporten.klienter.fiks.clientId`), uten `byEnv`. `dekker` er nøklene `klar.mjs` i pluginen `forvaltning` viser
+  for det maskinklienten ikke kan lese i Neo, for eksempel en evne på en integrasjon
+  (`evne:ALTINN_APPS/<navnet>/send_correspondence`). Beviset gjør raden grønn.
 - **Ferdig uten bevis er gult** (⚠️) i sjekken og i `integrasjoner.mjs`, og er neste steg til beviset er ført. Hvordan
   et steg verifiseres, står i README-en til pluginen `solution`, under «Løkka».
 - **Formen fra før statusen ble per miljø** (`status` og `bevis` rett på steget, uten `miljo`) leses fortsatt, og er

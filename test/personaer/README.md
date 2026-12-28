@@ -35,7 +35,7 @@ identiteter:
 | Feltet | Hva |
 |---|---|
 | `miljo` | Miljøet i systemet: `test`, `tt02` eller `produksjon` |
-| `innlogging` | `testid`: en syntetisk person med TestID i et testmiljø; agenten logger inn selv. `egen`: en ekte identitet; personen logger alltid inn selv |
+| `innlogging` | `testid`: en syntetisk person med TestID i et testmiljø; agenten klikker seg fram til feltet, og personen limer inn fødselsnummeret agenten gir i samtalen. `egen`: en ekte identitet; personen logger alltid inn selv |
 | `fnr` | Fødselsnummeret til den syntetiske personen, bare med `testid` |
 | `handler-for` | Organisasjonsnummeret identiteten handler for. Agenten velger den virksomheten etter innloggingen |
 | `rettighet` | Rollen eller rettigheten identiteten må ha i systemet |
@@ -45,8 +45,11 @@ identiteter:
   testorganisasjoner. Aldri en ekte person. Måneden lagt til 40 er et H-nummer, og det er en ekte person.
 - **En ekte identitet** (`innlogging: egen`) er personens egen innlogging, for eksempel i produksjon. Den står uten
   fødselsnummer: bare systemet, miljøet, organisasjonen og rettigheten.
-- **Ingen passord eller nøkler.** TestID har ikke passord. Agenten skriver aldri et passord eller en engangskode, så
-  en testbruker som logger inn med passord, for eksempel MinID i test, føres som `egen`: personen logger inn.
+- **Ingen passord eller nøkler.** TestID har ikke passord. Agenten skriver aldri et fødselsnummer, et passord eller en
+  engangskode inn i en innlogging, så en testbruker som logger inn med passord, for eksempel MinID i test, føres som
+  `egen`: personen logger inn.
+- **Identiteten for et system er kundens å oppgi.** Mangler en persona med identiteten for et system stegene gjøres i,
+  sier oversikten over integrasjonene det før steget starter.
 - **Hvem som logger inn, følger `innlogging`,** ikke systemet. Regelen står ett sted: «Innloggingen i et system» i
   `docs/oppsettet.md` i pluginen `forvaltning`.
 - **Personaen velges ut fra organisasjonen.** En klient hører til en organisasjon (`organisasjon` på klienten i
