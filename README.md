@@ -77,8 +77,8 @@ Fra repoet endres bare sandkassen, kundens testrigg. Under løkka gjennomføres 
 `main` er det som gjelder, og gjennomføres etter merge. Produksjonen får bare det som står på `main`, promotert av
 kundens org-admin. Det som endres i Neo, er like gyldig, og tas inn i `oppsett/` med snapshotet før neste plan.
 
-**Agenten merger selv** når runden er ren og sjekken er grønn. Under oppsettet samler den verdiene i én PR. Hvor
-mye styring dere vil ha, avgjør dere, og dere setter den i GitHub:
+**Agenten merger selv** når runden er ren og sjekken er grønn. Under etableringen samler den alt i én PR, og merger
+når sandkassen er etablert. Hvor mye styring dere vil ha, avgjør dere, og dere setter den i GitHub:
 
 | Dere vil | Dere setter | Da |
 |---|---|---|
