@@ -40,7 +40,7 @@ Hele treet finnes fra start, og hver mappe har en README som sier hva som står 
 som skriver det. Les den før du skriver i mappa.
 
 ```text
-kunde.yaml                    hvem som eier løsningene (type), godkjenneren, forvalteren og versjonene
+kunde.yaml                    hvem som eier løsningene (type), løsningseieren, forvalteren og versjonene
 felles/                       det som gjelder alle løsningene, med de samme leddene som en løsning
   kilder/                     det løsningene bygger på, ordrett med opphav eller koblet til (start og steg 01)
   forstaelse/                 roller, språket, partene og kanalene, systemene, porteføljen (start og steg 01)
@@ -77,14 +77,15 @@ Fra repoet endres bare sandkassen, kundens testrigg. Under løkka gjennomføres 
 `main` er det som gjelder, og gjennomføres etter merge. Produksjonen får bare det som står på `main`, promotert av
 kundens org-admin. Det som endres i Neo, er like gyldig, og tas inn i `oppsett/` med snapshotet før neste plan.
 
-**Agenten merger selv** når runden er ren og sjekken er grønn. Under oppsettet samler den verdiene i én PR. Hvor
-mye styring dere vil ha, avgjør dere, og dere setter den i GitHub:
+**Agenten merger selv** når runden er ren og sjekken er grønn. Under etableringen samler den alt i én PR, og merger
+den én gang; når, står i «Etableringen» i `docs/oppsettet.md` i pluginen `forvaltning`. Hvor mye styring dere vil ha,
+avgjør dere, og dere setter den i GitHub:
 
 | Dere vil | Dere setter | Da |
 |---|---|---|
 | At en person godkjenner endringene før merge | Regler for `main` (Settings → Rules → Rulesets) som krever PR, at `check` er grønn, og en godkjenning; eventuelt en `CODEOWNERS` | ber agenten om godkjenningen på hver PR reglene gjelder, og merger når den er gitt |
 
-Uten regler i GitHub er `check` det som stopper en endring. `godkjenner` i `kunde.yaml` er ikke en regel for merge,
+Uten regler i GitHub er `check` det som stopper en endring. `losningseier` i `kunde.yaml` er ikke en regel for merge,
 og kan stå tom.
 
 ## Versjonen
