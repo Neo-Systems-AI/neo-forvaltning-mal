@@ -5,7 +5,7 @@
 ## Planen fra Neo
 
 <!-- Planen fra Neo (`reports/plan-sandkasse.md`): per fil hva som opprettes, endres eller avvises i sandkassen, og
-hvorfor, det som blir stående i Neo, og det som er i Neo uten fil. Har dere en godkjenner, er godkjenningen av PR-en
+hvorfor, det som blir stående i Neo, og det som er i Neo uten fil. Krever GitHub en godkjenning, er godkjenningen av PR-en
 godkjenningen av denne planen. -->
 
 ## Hva saksbehandlerne vil merke

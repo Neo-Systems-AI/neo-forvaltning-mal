@@ -47,23 +47,23 @@ Det som trengs for å forstå kravet, og det som er uavklart.
   eller `onske` (noe Neo ikke har ennå). `steg` og `onske` har `hvorfor`. Det finnes ingen egen sporingsfil.
 - **Et steg har statusen og beviset per miljø i Neo** (`miljo` på steget), i samme form som stegene i
   `integrasjoner/<system>/hos-kunden.md`: `status`, og `bevis` med `dato`, `hvordan` og `hva` når steget er verifisert.
-  Et steg miljøet ikke trenger, har `status: gjelder-ikke` med `hvorfor`. Et steg uten bevis er ikke ferdig: `klar.mjs`
-  i pluginen `forvaltning` viser det som mangler til beviset er ført.
+  Et steg miljøet ikke trenger, har `status: gjelder-ikke` med `hvorfor`. Et steg uten bevis er ikke ferdig:
+  `satt-opp.mjs` i pluginen `forvaltning` viser det som mangler til beviset er ført.
 - **Det samme steget på flere krav føres ett sted,** innen én løsning: samme tekst på steget er samme steg. Et steg i
   `felles/krav` er det samme som steget med samme tekst i en løsning, og beviset der gjelder løsningene som har det.
   To løsninger deler aldri et bevis seg imellom: samme tekst i to løsninger er to steg, med hvert sitt bevis. Har
   ingen av stedene bevis, vinner den dårligste statusen.
-- **`folger` på steget** er for et steg som er det samme som noe `klar.mjs` måler selv: en flyt som er på, en strøm
-  som finnes, en integrasjon, en veiviser, en kartkilde. Steget viser til raden med nøkkelen `klar.mjs` viser
+- **`folger` på steget** er for et steg som er det samme som noe `satt-opp.mjs` måler selv: en flyt som er på, en strøm
+  som finnes, en integrasjon, en veiviser, en kartkilde. Steget viser til raden med nøkkelen `satt-opp.mjs` viser
   (`flyt:<navnet>`, `strom:<navnet>`, `integrasjon:<pluginen>`, `veiviser:<sakstypen>`, `kartkilde:<nøkkelen>`), har
   radens status, og trenger ikke eget bevis. Et steg som ikke er et steg i miljøet, har fortsatt
   `status: gjelder-ikke` med `hvorfor`.
-- **`dekker` i beviset** er nøklene `klar.mjs` viser for det maskinklienten ikke kan lese i Neo: en veiviser som er
+- **`dekker` i beviset** er nøklene `satt-opp.mjs` viser for det maskinklienten ikke kan lese i Neo: en veiviser som er
   publisert, en kartkilde organisasjonen har sin egen kopi av (`kartkilde:<nøkkelen>`), en evne på en integrasjon.
-  Agenten leser det i Neo-UI, og fører verdien nøyaktig slik `klar.mjs` skriver den ut under raden.
+  Agenten leser det i Neo-UI, og fører verdien nøyaktig slik `satt-opp.mjs` skriver den ut under raden.
 - **Et bevis som står inn for en fil, bærer fingeravtrykket av fila:** `veiviser:<sakstypen>@<tolv tegn>`, og
   `kartkilder:<fila>@<tolv tegn>` for kartkilder en fil gir som et uttrykk. Endres fila, er fingeravtrykket et annet,
-  og beviset gjelder ikke lenger: `klar.mjs` sier hvorfor, og hva som føres nå.
+  og beviset gjelder ikke lenger: `satt-opp.mjs` sier hvorfor, og hva som føres nå.
 - **`blir` kan stå tomt** mens løsningen er i `utkast`. Når den er `i-test` eller `i-bruk`, er et krav uten `blir`
   rødt. I `felles/krav/` er det gult.
 - **Et krav fra hjemmelen tas aldri bort.** Det kan oppfylles på en annen måte.
