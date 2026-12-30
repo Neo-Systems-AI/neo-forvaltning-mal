@@ -100,7 +100,7 @@ miljo:
       hvordan: ui          # api, ui, bruker eller kan-ikke
       hva: "Delegeringen til KS står i tilgangsstyringen i tt02"
       org: <id>/<kloning>  # organisasjonen i Neo beviset ble ført i, slik skriptene i forvaltning skriver den ut
-      verdier: []          # stiene i config-fila som ble lest tilbake i steget
+      verdier: []          # det som ble lest tilbake i steget: <sti>@<fingeravtrykk>, slik integrasjoner.mjs skriver det
   produksjon:
     status: ikke-startet
 ```
@@ -122,8 +122,9 @@ Det som er spesielt for denne kunden. Fremgangsmåten står i oppskriften.
 - **`bevis`** viser at steget er gjort, og står når steget er verifisert. `dato` er dagen det ble verifisert. `hvordan`
   er `api` (et kall eller en kommando), `ui` (agenten leste siden), `bruker` (brukeren så det i UI og svarte) eller
   `kan-ikke` (steget kan ikke verifiseres). `hva` sier hva som ble sjekket, og svaret, eller hvorfor det ikke kan
-  verifiseres. `verdier` er stiene i config-fila som ble lest tilbake fra systemet i steget
-  (`maskinporten.klienter.fiks.clientId`), uten `byEnv`. `org` er organisasjonen i Neo
+  verifiseres. `verdier` er stiene i config-fila som ble lest tilbake fra systemet i steget, uten
+  `byEnv` og med fingeravtrykket av verdien (`maskinporten.klienter.fiks.clientId@3f2a9c41d07b`), slik
+  `integrasjoner.mjs` skriver dem ut. Endres verdien etterpå, gjelder ikke beviset for den. `org` er organisasjonen i Neo
   beviset ble ført i, med kloningen sandkassen er laget av. Et bevis med en annen `org`, eller uten, gjelder ikke:
   sandkassen kan være laget på nytt siden. En evne på en integrasjon trenger ikke et bevis: Neo måler den, og
   `etablert.mjs` i pluginen `forvaltning` leser svaret.
