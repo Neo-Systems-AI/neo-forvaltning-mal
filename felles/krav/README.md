@@ -24,6 +24,7 @@ blir:
         bevis:
           dato: 2027-01-12
           hvordan: ui          # api, ui, bruker eller kan-ikke
+          org: <id>/<kloning>  # organisasjonen i Neo beviset ble ført i, slik etablert.mjs skriver den ut
           hva: "Teamet «Eksempel» står under Team i sandkassen, med rollen saksbehandler"
   - steg: Flyten «Eksempel – inntak» slås på
     hvorfor: En flyt slås på i Neo, ikke i fila
@@ -46,7 +47,8 @@ Det som trengs for å forstå kravet, og det som er uavklart.
   `oppsett/<mappa for typen>/<navn>.yaml`), `steg` (noe som gjøres i Neo utenfor filene, også det Neo ikke skriver som fil ennå, som står i `ikke-med.md` i snapshotet)
   eller `onske` (noe Neo ikke har ennå). `steg` og `onske` har `hvorfor`. Det finnes ingen egen sporingsfil.
 - **Et steg har statusen og beviset per miljø i Neo** (`miljo` på steget), i samme form som stegene i
-  `integrasjoner/<system>/hos-kunden.md`: `status`, og `bevis` med `dato`, `hvordan` og `hva` når steget er verifisert.
+  `integrasjoner/<system>/hos-kunden.md`: `status`, og `bevis` med `dato`, `hvordan`, `hva` og `org` når steget er
+  verifisert.
   Et steg miljøet ikke trenger, har `status: gjelder-ikke` med `hvorfor`. Et steg uten bevis er ikke ferdig:
   `etablert.mjs` i pluginen `forvaltning` viser det som mangler til beviset er ført.
 - **Det samme steget på flere krav føres ett sted,** innen én løsning: samme tekst på steget er samme steg. Et steg i
@@ -58,12 +60,12 @@ Det som trengs for å forstå kravet, og det som er uavklart.
   (`flyt:<navnet>`, `strom:<navnet>`, `integrasjon:<pluginen>`, `veiviser:<sakstypen>`, `kartkilde:<nøkkelen>`), har
   radens status, og trenger ikke eget bevis. Et steg som ikke er et steg i miljøet, har fortsatt
   `status: gjelder-ikke` med `hvorfor`.
-- **`dekker` i beviset** er nøklene `etablert.mjs` viser for det maskinklienten ikke kan lese i Neo: en veiviser som er
-  publisert, en kartkilde organisasjonen har sin egen kopi av (`kartkilde:<nøkkelen>`), en evne på en integrasjon.
-  Agenten leser det i Neo-UI, og fører verdien nøyaktig slik `etablert.mjs` skriver den ut under raden.
-- **Et bevis som står inn for en fil, bærer fingeravtrykket av fila:** `veiviser:<sakstypen>@<tolv tegn>`, og
-  `kartkilder:<fila>@<tolv tegn>` for kartkilder en fil gir som et uttrykk. Endres fila, er fingeravtrykket et annet,
-  og beviset gjelder ikke lenger: `etablert.mjs` sier hvorfor, og hva som føres nå.
+- **`org` i beviset** er organisasjonen i Neo det ble ført i, med kloningen sandkassen er laget av. Et bevis med en annen
+  `org`, eller uten, gjelder ikke: sandkassen kan være laget på nytt siden. `etablert.mjs` skriver ut verdien.
+- **`dekker` i beviset** er for det ene `etablert.mjs` ikke kan måle: kartkildene en flyt regner ut mens den kjører
+  (`kartkilder:<fila>@<tolv tegn>`). Agenten finner nøklene, ser at kildene er klare i Neo, og fører verdien nøyaktig
+  slik `etablert.mjs` skriver den ut under raden. De tolv tegnene er fingeravtrykket av fila: endres den, gjelder ikke
+  beviset lenger.
 - **`blir` kan stå tomt** mens løsningen er i `utkast`. Når den er `i-test` eller `i-bruk`, er et krav uten `blir`
   rødt. I `felles/krav/` er det gult.
 - **Et krav fra hjemmelen tas aldri bort.** Det kan oppfylles på en annen måte.
@@ -71,5 +73,4 @@ Det som trengs for å forstå kravet, og det som er uavklart.
 Sjekken stopper en overskrift i `krav/` uten yaml-blokken rett under, et krav uten `flyt`, `hvorfor` eller en kilde som
 finnes, en id som er brukt før, en `blir.fil` som ikke finnes eller ikke er en konfigfil i `oppsett/`, og et
 `blir.steg` med et miljø Neo ikke har, en ukjent status, et bevis uten `dato`, gyldig `hvordan` eller `hva`, en
-`dekker` eller `folger` som ikke er en liste med nøkler på formen over, og en `veiviser:` eller `kartkilder:` i
-`dekker` uten fingeravtrykket.
+`dekker` eller `folger` som ikke er en liste med nøkler på formen over.
