@@ -23,6 +23,13 @@ det som «ikke styrt», og gjennomføringen rører det ikke.
 | `case-data-templates/` | En saksdatamal | `name` |
 | `inbox-tags/` | En tagg i innboksen | `name` |
 | `flow-event-types/` | En hendelsestype for flytene | `name` |
+| `forms/` | Et skjema | `name` |
+| `streams/` | En strøm, med hendelsene den leverer | `name` |
+| `saved-views/` | En lagret visning som er felles for organisasjonen | `entityType` og `name` |
+| `notification-policy/` | Varslingsoppsettet, høyst ett | fast: `varslingsoppsett` |
+| `case-number-pattern/` | Mønsteret for saksnummeret, høyst ett | fast: `saksnummer` |
+| `insight-reports/` | En rapport i Innsikt | `name` |
+| `insight-dashboards/` | Et dashbord i Innsikt | `name` |
 
 Mappene, nøklene og rekkefølgen står i Neo sitt manifest (`<adresse>/api/config/schema`); tabellen over er det det
 sier i dag. Hver fil har ett objekt:
@@ -44,9 +51,9 @@ Reglene, kort (Neo sjekker dem i planen):
 - **Filnavnet er nøkkelen.** Får et objekt nytt navn i fila, må fila også få nytt navn.
 - **Det fila fjerner, blir stående i Neo.** Planen viser det som «blir stående». Etter kundens ja fjerner agenten det i sandkassen.
 
-Det Neo ikke skriver som fil ennå (for eksempel skjemaer, lagrede visninger, saksnummeret og Innsikt), står i
-`ikke-med.md` i snapshotet. Det som gjøres i Neo utenfor filene, står på kravet det gjelder, som et steg
-(`blir: { steg, hvorfor }`), ikke her.
+Det Neo ikke skriver som fil (for eksempel en flyt som tildeler til et bestemt medlem, og visninger av
+relasjonstabellen), står i `ikke-med.md` i snapshotet. Det som gjøres i Neo utenfor filene, står på kravet det gjelder,
+som et steg (`blir: { steg, hvorfor }`), ikke her.
 
 ## Formen
 

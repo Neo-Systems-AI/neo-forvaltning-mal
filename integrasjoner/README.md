@@ -99,8 +99,8 @@ miljo:
       dato: 2027-01-12
       hvordan: ui          # api, ui, bruker eller kan-ikke
       hva: "Delegeringen til KS står i tilgangsstyringen i tt02"
+      org: <id>/<kloning>  # organisasjonen i Neo beviset ble ført i, slik skriptene i forvaltning skriver den ut
       verdier: []          # stiene i config-fila som ble lest tilbake i steget
-      dekker: []           # nøklene etablert.mjs viser for det maskinklienten ikke kan lese, når steget dekker det
   produksjon:
     status: ikke-startet
 ```
@@ -123,11 +123,10 @@ Det som er spesielt for denne kunden. Fremgangsmåten står i oppskriften.
   er `api` (et kall eller en kommando), `ui` (agenten leste siden), `bruker` (brukeren så det i UI og svarte) eller
   `kan-ikke` (steget kan ikke verifiseres). `hva` sier hva som ble sjekket, og svaret, eller hvorfor det ikke kan
   verifiseres. `verdier` er stiene i config-fila som ble lest tilbake fra systemet i steget
-  (`maskinporten.klienter.fiks.clientId`), uten `byEnv`. `dekker` er nøklene `etablert.mjs` i pluginen `forvaltning`
-  viser for det maskinklienten ikke kan lese i Neo, for eksempel en evne på en integrasjon
-  (`evne:<typen>/<navnet>/<evnen>`). Før verdien nøyaktig slik `etablert.mjs` skriver den ut under raden. En nøkkel som
-  står inn for en fil, slutter med fingeravtrykket av fila (`@` og tolv tegn), slik `felles/krav/README.md` sier.
-  Beviset gjør raden grønn.
+  (`maskinporten.klienter.fiks.clientId`), uten `byEnv`. `org` er organisasjonen i Neo
+  beviset ble ført i, med kloningen sandkassen er laget av. Et bevis med en annen `org`, eller uten, gjelder ikke:
+  sandkassen kan være laget på nytt siden. En evne på en integrasjon trenger ikke et bevis: Neo måler den, og
+  `etablert.mjs` i pluginen `forvaltning` leser svaret.
 - **Ferdig uten bevis er gult** (⚠️) i sjekken og i `integrasjoner.mjs`, og er neste steg til beviset er ført. Hvordan
   et steg verifiseres, står i README-en til pluginen `solution`, under «Løkka».
 - **Formen fra før statusen ble per miljø** (`status` og `bevis` rett på steget, uten `miljo`) leses fortsatt, og er
