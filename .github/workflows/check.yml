@@ -23,8 +23,8 @@ jobs:
       # PR som bytter begge verdiene her og i .claude/method.json.
       - name: Hent sjekken
         env:
-          REF: "sjekk-v6.0.0"
-          SHA256: "65dc71fad341165b0504e84dc2536a96e8751c6ce305051f1c68059d6fee872e"
+          REF: "sjekk-v6.0.1"
+          SHA256: "4002cc37c7ebc777e7615b8e660e92c72a8d03c986f68543a1e052ee56a4297e"
         run: |
           curl -fsSL "https://raw.githubusercontent.com/Neo-Systems-AI/neo-forvaltning/$REF/plugins/forvaltning/scripts/sjekk.mjs" -o "$RUNNER_TEMP/sjekk.mjs"
           echo "$SHA256  $RUNNER_TEMP/sjekk.mjs" | sha256sum -c -
