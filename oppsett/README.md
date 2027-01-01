@@ -50,6 +50,10 @@ Reglene, kort (Neo sjekker dem i planen):
 - **Alle felt står med.** Fila er fasit for objektet; `null` betyr «ingen».
 - **Filnavnet er nøkkelen.** Får et objekt nytt navn i fila, må fila også få nytt navn.
 - **Det fila fjerner, blir stående i Neo.** Planen viser det som «blir stående». Etter kundens ja fjerner agenten det i sandkassen.
+  Unntaket er statusene for oppgaver og dokumenter: fila er hele gruppa, og en status som ikke står der, slettes.
+- **Det som er ulikt i sandkassen og produksjonen,** som en arkivdel, en adresse eller en kode, er en miljøverdi. Flyten
+  bruker den ved navn (`{{miljo:<navn>}}`). Verdien settes i hvert miljø i Neo og står ikke i fila, så den er et steg på
+  kravet.
 
 Det Neo ikke skriver som fil (for eksempel en flyt som tildeler til et bestemt medlem, og visninger av
 relasjonstabellen), står i `ikke-med.md` i snapshotet. Det som gjøres i Neo utenfor filene, står på kravet det gjelder,
