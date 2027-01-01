@@ -14,4 +14,4 @@ godkjenningen av denne planen. -->
 
 - [ ] Merget, og gjennomført i sandkassen fra `main`, fil for fil
 - [ ] Snapshot av sandkassen etterpå, og testet der
-- [ ] Promotert til produksjonen av kundens org-admin i Neo
+- [ ] Promotert til produksjonen av kunden i Neo

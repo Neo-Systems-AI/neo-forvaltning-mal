@@ -75,7 +75,8 @@ sha256 i `.github/workflows/check.yml` og `.claude/method.json`; `scripts/las-ma
 
 Fra repoet endres bare sandkassen, kundens testrigg. Under løkka gjennomføres en committet konfigversjon fra greina;
 `main` er det som gjelder, og gjennomføres etter merge. Produksjonen får bare det som står på `main`, promotert av
-kundens org-admin. Det som endres i Neo, er like gyldig, og tas inn i `oppsett/` med snapshotet før neste plan.
+kunden i Neo (en administrator, prosessdesigner eller prosessingeniør). Det som endres i Neo, er like gyldig, og tas inn
+i `oppsett/` med snapshotet før neste plan.
 
 **Agenten merger selv** når runden er ren og sjekken er grønn. Under etableringen samler den alt i én PR, og merger
 den én gang; når, står i «Etableringen» i `docs/oppsettet.md` i pluginen `forvaltning`. Hvor mye styring dere vil ha,
